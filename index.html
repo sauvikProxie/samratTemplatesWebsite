@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Samrat — Homepage Template Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     SAMRAT — Template catalogue (entry point)
+     Quiet gallery look so the templates themselves stand out
+     ========================================================= */
+  :root{
+    --bg:#F3F1EC;
+    --surface:#FFFFFF;
+    --ink:#161514;
+    --ink-soft:#5B5853;
+    --ink-faint:#9A968F;
+    --line:rgba(22,21,20,.12);
+    --accent:#B5452E;
+    --notice-bg:#FFF6DD;
+    --notice-line:#E8C766;
+
+    --serif:"Newsreader", Georgia, serif;
+    --sans:"Inter Tight", system-ui, sans-serif;
+
+    --wrap:1240px;
+    --radius:20px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  .label{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+
+  /* =========================================================
+     DISCLAIMER NOTICE
+     ========================================================= */
+  .notice{
+    display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;
+    background:var(--notice-bg);border:1px solid var(--notice-line);border-left:6px solid var(--notice-line);
+    border-radius:var(--radius);padding:22px 28px;margin-bottom:44px;
+  }
+  .notice-icon{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--notice-bg);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:24px}
+  .notice h2{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2}
+  .notice p{font-size:15px;color:var(--ink-soft);margin-top:6px;max-width:900px}
+  .notice ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .notice li{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(22,21,20,.06)}
+
+  /* =========================================================
+     CATALOGUE
+     ========================================================= */
+  .catalogue{padding:56px 0 110px}
+  .cat-head{
+    display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:end;
+    border-bottom:1px solid var(--ink);padding-bottom:26px;margin-bottom:28px;
+  }
+  .cat-title{display:flex;align-items:center;gap:20px}
+  .brand-logo{flex:none;width:72px;height:72px;border-radius:50%;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:grid;place-items:end center}
+  .brand-logo img{width:70px;height:70px;object-fit:cover;object-position:top;mix-blend-mode:multiply}
+  .cat-head h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.6vw,80px);line-height:1;letter-spacing:-.03em;margin-top:6px}
+  .cat-head h1 em{font-style:italic;color:var(--accent)}
+  .cat-head p{font-size:15.5px;color:var(--ink-soft)}
+
+  .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 36px}
+  .entry{display:flex;flex-direction:column}
+
+  /* live, scaled preview of each template (iframe at 1440px, scaled to fit) */
+  .preview{
+    position:relative;display:block;aspect-ratio:16/11;overflow:hidden;
+    border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);
+    box-shadow:0 30px 60px -40px rgba(22,21,20,.45);
+  }
+  .preview .chrome{
+    position:absolute;inset:0 0 auto 0;height:30px;z-index:2;display:flex;align-items:center;gap:6px;padding:0 14px;
+    background:var(--surface);border-bottom:1px solid var(--line);
+  }
+  .preview .chrome i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .preview .chrome span{margin-left:10px;font-size:11px;color:var(--ink-faint)}
+  .preview iframe{
+    position:absolute;top:30px;left:0;width:1440px;height:2200px;border:0;
+    transform:scale(.4);transform-origin:0 0;pointer-events:none;
+  }
+  .preview .cover{position:absolute;inset:0;z-index:3}
+
+  .entry-body{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:start;padding-top:22px}
+  .entry-num{font-family:var(--serif);font-style:italic;font-size:44px;line-height:.9;color:var(--accent)}
+  .entry h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1}
+  .entry p{font-size:14.5px;color:var(--ink-soft);margin-top:6px}
+  .entry dl{display:grid;grid-template-columns:70px 1fr;gap:4px 12px;margin-top:14px;font-size:13px}
+  .entry dt{color:var(--ink-faint);font-weight:600}
+  .swatches{display:flex;gap:4px;margin-top:2px}
+  .swatches i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+  .open-link{
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+    padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;
+  }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  .site-footer{border-top:1px solid var(--line);padding:30px 0 40px}
+  .site-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink-faint)}
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width:960px){
+    .cat-head,.cat-grid{grid-template-columns:1fr}
+    .preview iframe{transform:scale(.6)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .catalogue{padding-top:36px}
+    .brand-logo{width:56px;height:56px}
+    .brand-logo img{width:54px;height:54px}
+    .notice{grid-template-columns:1fr;padding:22px}
+    .entry-body{grid-template-columns:auto 1fr}
+    .entry-body .open-link{grid-column:1/-1;justify-self:start}
+    .preview iframe{transform:scale(.25)}
+  }
+</style>
+</head>
+<body>
+
+<main>
+
+<!-- =========================================================
+     CATALOGUE (landing focus)
+     ========================================================= -->
+<section class="catalogue">
+  <div class="wrap">
+    <div class="cat-head">
+      <div class="cat-title">
+        <span class="brand-logo"><img src="images/logo.png" alt="Samrat logo" /></span>
+        <div>
+          <span class="label">Samrat Indian Restaurant · Homepage concepts</span>
+          <h1>The <em>catalogue.</em></h1>
+        </div>
+      </div>
+      <p>Five homepage designs, all with the same content in a different look. Click any preview to open it full-size, then share the number of your favourite with the team.</p>
+    </div>
+
+    <!-- Disclaimer -->
+    <aside class="notice" role="note" aria-label="Important notice about content">
+      <span class="notice-icon">i</span>
+      <div>
+        <h2>Please note: all content in these templates is placeholder text.</h2>
+        <p>Every detail shown in these designs is dummy content, used only to show the layout. This includes phone numbers, email addresses, the street address, opening hours, prices, ratings, review counts, guest reviews, names, years and any other claims. None of it should be treated as accurate. Real, verified information will replace it once a design is finalised.</p>
+        <ul>
+          <li>Phone &amp; email</li><li>Address &amp; map</li><li>Opening hours</li><li>Prices &amp; dishes</li>
+          <li>Ratings &amp; reviews</li><li>Stats &amp; claims</li><li>Images</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="cat-grid">
+
+      <!-- 01 -->
+      <article class="entry">
+        <a target="_blank" href="index1.html" class="preview" aria-label="Open design 01">
+          <span class="chrome"><i></i><i></i><i></i><span>index1.html</span></span>
+          <iframe src="index1.html" title="Preview of design 01" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <span class="cover"></span>
+        </a>
+        <div class="entry-body">
+          <span class="entry-num">01</span>
+          <div>
+            <h3>Heritage Garden</h3>
+            <p>Warm and classic. Forest green and saffron, a soft arched portrait hero and gently rounded cards.</p>
+            <dl>
+              <dt>Fonts</dt><dd>Fraunces · Manrope</dd>
+              <dt>Palette</dt><dd class="swatches"><i style="background:#1F3A2E"></i><i style="background:#D98A3A"></i><i style="background:#B24A33"></i><i style="background:#FBF8F1"></i></dd>
+            </dl>
+          </div>
+          <a target="_blank" href="index1.html" class="open-link">Open ↗</a>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="entry">
+        <a target="_blank" href="index2.html" class="preview" aria-label="Open design 02">
+          <span class="chrome"><i></i><i></i><i></i><span>index2.html</span></span>
+          <iframe src="index2.html" title="Preview of design 02" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <span class="cover"></span>
+        </a>
+        <div class="entry-body">
+          <span class="entry-num">02</span>
+          <div>
+            <h3>Indigo &amp; Marigold</h3>
+            <p>Playful and modern. A bento-grid hero, pastel tiles, hand-drawn spice details and calendar-style opening hours.</p>
+            <dl>
+              <dt>Fonts</dt><dd>Bricolage Grotesque · Instrument Serif</dd>
+              <dt>Palette</dt><dd class="swatches"><i style="background:#262A5B"></i><i style="background:#F2A541"></i><i style="background:#E07A6B"></i><i style="background:#F4D9CF"></i></dd>
+            </dl>
+          </div>
+          <a target="_blank" href="index2.html" class="open-link">Open ↗</a>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="entry">
+        <a target="_blank" href="index3.html" class="preview" aria-label="Open design 03">
+          <span class="chrome"><i></i><i></i><i></i><span>index3.html</span></span>
+          <iframe src="index3.html" title="Preview of design 03" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <span class="cover"></span>
+        </a>
+        <div class="entry-body">
+          <span class="entry-num">03</span>
+          <div>
+            <h3>Noir Durbar</h3>
+            <p>Dark and editorial. A fixed side menu, sharp hairline grids, a departure-board timetable and a fine-dining feel.</p>
+            <dl>
+              <dt>Fonts</dt><dd>Bodoni Moda · IBM Plex Mono</dd>
+              <dt>Palette</dt><dd class="swatches"><i style="background:#0F0D0C"></i><i style="background:#D2382A"></i><i style="background:#C29B5C"></i><i style="background:#ECE4D6"></i></dd>
+            </dl>
+          </div>
+          <a target="_blank" href="index3.html" class="open-link">Open ↗</a>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="entry">
+        <a target="_blank" href="index4.html" class="preview" aria-label="Open design 04">
+          <span class="chrome"><i></i><i></i><i></i><span>index4.html</span></span>
+          <iframe src="index4.html" title="Preview of design 04" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <span class="cover"></span>
+        </a>
+        <div class="entry-body">
+          <span class="entry-num">04</span>
+          <div>
+            <h3>Royal Oxblood</h3>
+            <p>Rich and luxurious. Deep oxblood and cherry with gold, a Mughal-arch hero, signature dishes, gallery and journal sections.</p>
+            <dl>
+              <dt>Fonts</dt><dd>DM Serif Display · Hanken Grotesk</dd>
+              <dt>Palette</dt><dd class="swatches"><i style="background:#3B0718"></i><i style="background:#B51235"></i><i style="background:#F4C96B"></i><i style="background:#FFF3E5"></i></dd>
+            </dl>
+          </div>
+          <a target="_blank" href="index4.html" class="open-link">Open ↗</a>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="entry">
+        <a target="_blank" href="index5.html" class="preview" aria-label="Open design 05">
+          <span class="chrome"><i></i><i></i><i></i><span>index5.html</span></span>
+          <iframe src="index5.html" title="Preview of design 05" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <span class="cover"></span>
+        </a>
+        <div class="entry-body">
+          <span class="entry-num">05</span>
+          <div>
+            <h3>Peacock Pop</h3>
+            <p>Bold and bright. A poster-style layout with hard shadows, circular photos, speech-bubble reviews and a weekly hours chart.</p>
+            <dl>
+              <dt>Fonts</dt><dd>Syne · Outfit</dd>
+              <dt>Palette</dt><dd class="swatches"><i style="background:#0B4A55"></i><i style="background:#D2E86A"></i><i style="background:#E23C78"></i><i style="background:#E9F2F0"></i></dd>
+            </dl>
+          </div>
+          <a target="_blank" href="index5.html" class="open-link">Open ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Samrat · Homepage template catalogue · For internal review only</span>
+    <span>All contact details, hours, prices, reviews and claims are placeholders.</span>
+  </div>
+</footer>
+
+</body>
+</html>

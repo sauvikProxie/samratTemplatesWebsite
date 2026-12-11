@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Samrat — Indian Restaurant in the Netherlands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     SAMRAT — Design tokens
+     ========================================================= */
+  :root{
+    --ivory:#FBF8F1;
+    --cream:#F4EEE2;
+    --sand:#EAE1CF;
+    --forest:#1F3A2E;
+    --forest-2:#2A4A3B;
+    --forest-deep:#14271F;
+    --sage:#A9B89F;
+    --sage-soft:#DCE3D3;
+    --saffron:#D98A3A;
+    --saffron-soft:#F3DCBF;
+    --terracotta:#B24A33;
+    --gold:#BE9558;
+    --ink:#1D1F1A;
+    --muted:#5E6359;
+    --line:rgba(31,58,46,.14);
+
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Manrope", system-ui, sans-serif;
+
+    --radius-lg:28px;
+    --radius-md:18px;
+    --shadow-soft:0 20px 50px -24px rgba(20,39,31,.28);
+    --shadow-card:0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -22px rgba(20,39,31,.25);
+    --wrap:1240px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+
+  /* ---------- shared atoms ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);
+  }
+  .eyebrow::after{content:"";width:48px;height:1px;background:currentColor;opacity:.7}
+  .eyebrow.light{color:var(--saffron-soft)}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.05}
+  h2{font-size:clamp(36px,4.4vw,58px)}
+  h2 em{font-style:italic;color:var(--terracotta);font-weight:400}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 26px;border-radius:999px;
+    font-weight:600;font-size:15px;border:1.5px solid transparent;
+    cursor:pointer;white-space:nowrap;
+  }
+  .btn-primary{background:var(--forest);color:var(--ivory)}
+  .btn-saffron{background:var(--saffron);color:var(--forest-deep)}
+  .btn-ghost{border-color:var(--line);color:var(--forest)}
+  .btn-ghost-light{border-color:rgba(251,248,241,.3);color:var(--ivory)}
+  .link-underline{
+    font-weight:600;color:var(--forest);
+    border-bottom:1.5px solid var(--gold);padding-bottom:2px;
+    display:inline-flex;gap:8px;align-items:center;
+  }
+  .stars{color:var(--saffron);letter-spacing:2px;font-size:15px}
+
+  /* =========================================================
+     NAV
+     ========================================================= */
+  .nav{
+    position:absolute;inset:0 0 auto 0;z-index:20;
+    padding:22px 0;
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:52px;height:48px;object-fit:cover;object-position:top;mix-blend-mode:multiply}
+  .brand-name{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1;color:var(--forest-deep)}
+  .brand-sub{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-weight:600}
+  .nav-links{
+    display:flex;gap:6px;padding:6px;border-radius:999px;
+    background:rgba(251,248,241,.7);backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+  }
+  .nav-links a{padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--forest)}
+  .nav-links a.active{background:var(--forest);color:var(--ivory)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .lang{font-size:13px;font-weight:700;color:var(--forest);padding:10px 14px;border-radius:999px;border:1px solid var(--line)}
+  .lang span{opacity:.4}
+
+  /* =========================================================
+     HERO
+     ========================================================= */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1200px 600px at 85% 20%, rgba(217,138,58,.16), transparent 60%),
+      radial-gradient(900px 500px at 0% 100%, rgba(169,184,159,.28), transparent 60%),
+      var(--cream);
+    padding:150px 0 0;
+  }
+  .hero::before{ /* Dutch skyline etching, softly faded */
+    content:"";position:absolute;inset:auto 0 140px 0;height:520px;
+    background:url("images/heroBg.png") center bottom/cover no-repeat;
+    opacity:.35;mix-blend-mode:multiply;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 45%, #000 80%, transparent 100%);
+            mask-image:linear-gradient(to bottom, transparent 0%, #000 45%, #000 80%, transparent 100%);
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+    min-height:560px;padding-bottom:70px;
+  }
+  .hero-copy h1{
+    font-size:clamp(56px,7.4vw,104px);
+    color:var(--forest-deep);
+    margin:22px 0 22px;
+  }
+  .hero-copy h1 .line2{
+    display:block;font-style:italic;font-weight:400;color:var(--terracotta);
+    font-size:.56em;letter-spacing:-.01em;margin-top:8px;
+  }
+  .hero-copy p.lead{font-size:19px;color:var(--muted);max-width:480px}
+  .hero-ctas{display:flex;gap:14px;align-items:center;margin-top:36px;flex-wrap:wrap}
+  .hero-proof{
+    display:flex;align-items:center;gap:18px;margin-top:44px;
+    padding-top:26px;border-top:1px solid var(--line);max-width:520px;
+  }
+  .avatars{display:flex}
+  .avatars span{
+    width:38px;height:38px;border-radius:50%;border:2px solid var(--cream);
+    margin-left:-10px;display:grid;place-items:center;
+    font-size:13px;font-weight:700;color:var(--ivory);
+  }
+  .avatars span:first-child{margin-left:0}
+  .hero-proof small{display:block;color:var(--muted);font-size:13px}
+  .hero-proof strong{font-size:15px}
+
+  /* Portrait medallion */
+  .hero-art{position:relative;display:flex;justify-content:center;align-items:flex-end;height:560px}
+  .arch{
+    position:relative;width:400px;height:520px;
+    border-radius:220px 220px 32px 32px;
+    background:linear-gradient(180deg,#F7E3C6 0%, #EFCFA4 55%, #E5BB86 100%);
+    box-shadow:var(--shadow-soft);
+    overflow:hidden;
+    border:10px solid var(--ivory);
+    outline:1px solid var(--gold);outline-offset:10px;
+  }
+  .arch::before{ /* sun */
+    content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    left:50%;top:70px;transform:translateX(-50%);
+    background:radial-gradient(circle,#FBEBD3 0%, #F4D3A6 60%, transparent 61%);
+  }
+  .arch::after{ /* skyline inside arch */
+    content:"";position:absolute;inset:auto -60% 0 -60%;height:240px;
+    background:url("images/heroBg.png") 72% 92%/auto 520px no-repeat;
+    mix-blend-mode:multiply;opacity:.55;
+  }
+  .arch img{
+    position:absolute;z-index:2;bottom:0;left:50%;transform:translateX(-50%);
+    width:360px;mix-blend-mode:multiply;
+  }
+  .float-chip{
+    position:absolute;z-index:5;
+    background:var(--ivory);border:1px solid var(--line);
+    border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-soft);
+    display:flex;align-items:center;gap:12px;
+  }
+  .float-chip small{display:block;font-size:12px;color:var(--muted)}
+  .float-chip strong{font-size:15px;color:var(--forest-deep)}
+  .chip-rating{top:70px;left:-10px}
+  .chip-open{bottom:90px;right:-20px}
+  .dot-live{width:10px;height:10px;border-radius:50%;background:#3E9B62;box-shadow:0 0 0 5px rgba(62,155,98,.18)}
+  .g-badge{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}
+  .seal{
+    position:absolute;z-index:6;right:40px;top:10px;width:118px;height:118px;
+    border-radius:50%;background:var(--forest);color:var(--saffron-soft);
+    display:grid;place-items:center;box-shadow:var(--shadow-soft);
+  }
+  .seal svg{position:absolute;inset:0}
+  .seal b{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--ivory)}
+
+  /* Explore band (from reference, reimagined) */
+  .explore{
+    position:relative;z-index:3;margin-top:-10px;
+    background:var(--forest);
+    border-radius:60% 60% 0 0 / 70px 70px 0 0;
+    padding:70px 0 54px;
+  }
+  .explore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .explore-card{
+    display:flex;align-items:center;gap:16px;padding:16px 18px;
+    border-radius:20px;background:rgba(251,248,241,.05);
+    border:1px solid rgba(251,248,241,.1);color:var(--ivory);
+  }
+  .explore-card .ic{
+    width:56px;height:56px;border-radius:50%;flex:none;
+    background:var(--forest-2);border:1.5px solid var(--gold);
+    display:grid;place-items:center;color:var(--saffron-soft);
+  }
+  .explore-card b{display:block;font-family:var(--serif);font-weight:500;font-size:20px}
+  .explore-card small{color:var(--sage);font-size:13px}
+  .explore-card .arr{margin-left:auto;opacity:.5}
+
+  /* Marquee ribbon */
+  .ribbon{
+    background:var(--saffron);color:var(--forest-deep);
+    overflow:hidden;white-space:nowrap;padding:16px 0;
+    transform:rotate(-1.2deg);margin:-14px -20px 0;position:relative;z-index:4;
+    box-shadow:0 10px 30px -15px rgba(0,0,0,.3);
+  }
+  .ribbon div{display:inline-flex;gap:34px;font-family:var(--serif);font-size:24px;font-style:italic}
+  .ribbon i{font-style:normal;color:var(--terracotta)}
+
+  /* =========================================================
+     ABOUT
+     ========================================================= */
+  .about{padding:150px 0 130px;position:relative;overflow:hidden}
+  .about::after{
+    content:"";position:absolute;right:-120px;top:60px;width:340px;height:340px;border-radius:50%;
+    border:1px dashed rgba(190,149,88,.45);
+  }
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .about-media{position:relative;height:600px}
+  .about-main{
+    position:absolute;left:0;top:0;width:78%;height:540px;
+    border-radius:240px 240px 28px 28px;overflow:hidden;
+    border:10px solid #fff;box-shadow:var(--shadow-soft);
+    /* crop of curry bowls from reference image */
+    background:url("images/aboutUs.png") 28.6% 46.6% / auto 181% no-repeat;
+  }
+  .about-side{
+    position:absolute;right:0;bottom:0;width:46%;
+    background:var(--forest);color:var(--ivory);
+    border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-soft);
+  }
+  .about-side .big{font-family:var(--serif);font-size:58px;line-height:1;color:var(--saffron)}
+  .about-side p{color:var(--sage-soft);font-size:14px;margin-top:8px}
+  .about-side .sig{font-family:var(--serif);font-style:italic;font-size:22px;margin-top:18px;color:var(--ivory)}
+  .about-stamp{
+    position:absolute;left:62%;top:30px;width:120px;height:120px;border-radius:50%;
+    background:var(--ivory);border:1px solid var(--line);display:grid;place-items:center;
+    box-shadow:var(--shadow-soft);
+  }
+  .about-stamp svg{position:absolute;inset:0}
+  .about-stamp b{width:46px;height:46px;border-radius:50%;background:var(--terracotta);color:var(--ivory);display:grid;place-items:center;font-family:var(--serif);font-size:22px}
+  .about-copy h2{margin:20px 0 26px;color:var(--forest-deep)}
+  .about-copy p{color:var(--muted);font-size:17px;margin-bottom:18px}
+  .about-copy p strong{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:36px 0;border-top:1px solid var(--line)}
+  .stat{padding:24px 18px 0 0}
+  .stat + .stat{padding-left:22px;border-left:1px solid var(--line)}
+  .stat b{font-family:var(--serif);font-weight:500;font-size:36px;color:var(--forest-deep);display:block;line-height:1.1}
+  .stat b sup{font-size:.5em;color:var(--terracotta)}
+  .stat span{font-weight:600;font-size:14px}
+  .stat small{display:block;color:var(--muted);font-size:12.5px}
+  .about-ctas{display:flex;gap:22px;align-items:center}
+
+  /* =========================================================
+     OPENING HOURS
+     ========================================================= */
+  .hours{
+    background:var(--forest-deep);color:var(--ivory);
+    padding:130px 0;position:relative;overflow:hidden;
+    border-radius:56px;margin:0 20px;
+  }
+  .hours::before{
+    content:"";position:absolute;width:760px;height:760px;border-radius:50%;
+    left:-260px;bottom:-380px;
+    background:radial-gradient(circle, rgba(217,138,58,.22), transparent 65%);
+  }
+  .hours-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+  .hours-intro h2{color:var(--ivory);margin:20px 0 22px}
+  .hours-intro h2 em{color:var(--saffron)}
+  .hours-intro p{color:var(--sage);font-size:17px;max-width:420px}
+  .status-card{
+    margin-top:38px;padding:26px;border-radius:var(--radius-lg);
+    background:linear-gradient(140deg, rgba(251,248,241,.08), rgba(251,248,241,.02));
+    border:1px solid rgba(251,248,241,.12);
+    display:flex;gap:20px;align-items:center;
+  }
+  .clock{
+    width:86px;height:86px;border-radius:50%;flex:none;position:relative;
+    border:2px solid var(--saffron);background:var(--forest);
+  }
+  .clock::before,.clock::after{content:"";position:absolute;left:50%;top:50%;background:var(--ivory);border-radius:2px;transform-origin:bottom center}
+  .clock::before{width:3px;height:24px;transform:translate(-50%,-100%) rotate(200deg)}
+  .clock::after{width:2px;height:32px;transform:translate(-50%,-100%) rotate(60deg);background:var(--saffron)}
+  .status-card .pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8FD3A6}
+  .status-card h3{font-size:26px;margin:6px 0 4px}
+  .status-card small{color:var(--sage);font-size:14px}
+  .hours-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .note{padding:18px 20px;border-radius:var(--radius-md);background:rgba(251,248,241,.04);border:1px solid rgba(251,248,241,.08)}
+  .note b{display:block;font-size:14px}
+  .note small{color:var(--sage);font-size:13px}
+
+  .timetable{
+    background:var(--ivory);color:var(--ink);
+    border-radius:var(--radius-lg);padding:34px 34px 26px;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.6);
+    position:relative;
+  }
+  .timetable::before{ /* ticket notch */
+    content:"";position:absolute;top:50%;left:-14px;width:28px;height:28px;border-radius:50%;background:var(--forest-deep);
+}
+  .timetable::after{content:"";position:absolute;top:50%;right:-14px;width:28px;height:28px;border-radius:50%;background:var(--forest-deep);
+  }
+  .tt-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}
+  .tt-head h3{font-size:26px;color:var(--forest-deep)}
+  .tt-scale{
+    display:grid;grid-template-columns:110px 1fr 120px;gap:18px;
+    font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;
+    padding-bottom:8px;border-bottom:1px solid var(--line);
+  }
+  .tt-scale .ticks{display:flex;justify-content:space-between}
+  .tt-row{
+    display:grid;grid-template-columns:110px 1fr 120px;gap:18px;align-items:center;
+    padding:15px 0;border-bottom:1px dashed var(--line);
+  }
+  .tt-row:last-child{border-bottom:0}
+  .tt-day{font-weight:700;font-size:15px}
+  .tt-track{position:relative;height:12px;border-radius:999px;background:var(--sand)}
+  .tt-bar{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--sage)}
+  .tt-bar.dinner{background:var(--forest)}
+  .tt-time{text-align:right;font-family:var(--serif);font-size:16px;color:var(--forest-deep)}
+  .tt-row.closed .tt-track{background:repeating-linear-gradient(45deg, var(--sand) 0 6px, transparent 6px 12px)}
+  .tt-row.closed .tt-time{color:var(--terracotta);font-style:italic}
+  .tt-row.today{
+    background:var(--saffron-soft);margin:0 -18px;padding:15px 18px;border-radius:14px;border-bottom-color:transparent;
+  }
+  .tt-row.today .tt-day::after{
+    content:"Today";margin-left:8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--terracotta);color:#fff;padding:3px 8px;border-radius:999px;vertical-align:2px;
+  }
+  .tt-legend{display:flex;gap:22px;margin-top:18px;font-size:13px;color:var(--muted)}
+  .tt-legend i{display:inline-block;width:22px;height:8px;border-radius:999px;margin-right:8px;vertical-align:1px}
+
+  /* =========================================================
+     REVIEWS
+     ========================================================= */
+  .reviews{padding:140px 0 120px;position:relative}
+  .reviews-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+  .reviews-head h2{margin-top:18px;color:var(--forest-deep);max-width:620px}
+  .reviews-grid{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+
+  .score-card{
+    position:sticky;top:30px;
+    background:var(--cream);border-radius:var(--radius-lg);padding:36px;
+    border:1px solid var(--line);overflow:hidden;
+  }
+  .score-card::after{
+    content:"“";position:absolute;right:22px;top:-30px;pointer-events:none;
+    font-family:var(--serif);font-size:280px;color:rgba(190,149,88,.18);line-height:1;
+  }
+  .score-top{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+  .score-big{font-family:var(--serif);font-size:110px;line-height:1;color:var(--forest-deep);margin:22px 0 6px;letter-spacing:-.04em}
+  .score-big span{font-size:30px;color:var(--muted);letter-spacing:0}
+  .score-card .stars{font-size:22px}
+  .score-card p.sub{color:var(--muted);font-size:14px;margin:8px 0 26px}
+  .bars{display:grid;gap:8px;margin-bottom:28px}
+  .bars div{display:grid;grid-template-columns:14px 1fr 34px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600}
+  .bars i{height:6px;border-radius:999px;background:var(--sand);position:relative;overflow:hidden}
+  .bars i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--saffron);border-radius:999px}
+
+  .review-cols{columns:2;column-gap:24px}
+  .review{
+    break-inside:avoid;margin-bottom:24px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:28px;box-shadow:var(--shadow-card);
+  }
+  .review.feature{background:var(--forest);color:var(--ivory);border-color:transparent}
+  .review.feature p{color:var(--sage-soft);font-family:var(--serif);font-size:22px;line-height:1.4}
+  .review.feature .who small{color:var(--sage)}
+  .review.tinted{background:var(--saffron-soft);border-color:transparent}
+  .review-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .review p{color:#3B3E37;font-size:15.5px}
+  .who{display:flex;align-items:center;gap:12px;margin-top:22px}
+  .who .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+  .who b{display:block;font-size:15px}
+  .who small{color:var(--muted);font-size:12.5px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--sage-soft);color:var(--forest);margin-top:14px;margin-right:6px}
+  .review.feature .tag{background:rgba(251,248,241,.1);color:var(--saffron-soft)}
+
+  /* =========================================================
+     FAQ
+     ========================================================= */
+  .faq{padding:120px 0;background:var(--cream);position:relative;overflow:hidden}
+  .faq::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(31,58,46,.08) 1px, transparent 1px);
+    background-size:22px 22px;
+    -webkit-mask-image:linear-gradient(90deg,#000,transparent 50%);
+            mask-image:linear-gradient(90deg,#000,transparent 50%);
+  }
+  .faq-grid{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+  .faq-intro h2{margin:18px 0 22px;color:var(--forest-deep)}
+  .faq-intro p{color:var(--muted);font-size:17px}
+  .help-card{
+    margin-top:40px;border-radius:var(--radius-lg);overflow:hidden;
+    background:var(--terracotta);color:var(--ivory);padding:30px;position:relative;
+  }
+  .help-card::after{
+    content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;
+    border:30px solid rgba(255,255,255,.08);
+  }
+  .help-card h3{font-size:28px;margin-bottom:8px}
+  .help-card p{color:#F6D9CE;font-size:15px;margin-bottom:22px}
+  .help-card .row{display:flex;gap:12px;flex-wrap:wrap}
+  .help-card .btn{background:var(--ivory);color:var(--terracotta)}
+  .help-card .btn.o{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+
+  .faq-list{display:grid;gap:14px}
+  details{
+    background:var(--ivory);border:1px solid var(--line);border-radius:22px;
+    padding:0 28px;
+  }
+  details[open]{background:#fff;box-shadow:var(--shadow-card)}
+  summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;gap:20px;
+    padding:24px 0;font-family:var(--serif);font-size:21px;font-weight:500;color:var(--forest-deep);
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .num{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.1em}
+  summary .pm{
+    margin-left:auto;width:38px;height:38px;border-radius:50%;flex:none;
+    border:1px solid var(--line);display:grid;place-items:center;position:relative;
+  }
+  summary .pm::before,summary .pm::after{content:"";position:absolute;width:12px;height:1.6px;background:var(--forest)}
+  summary .pm::after{transform:rotate(90deg)}
+  details[open] summary .pm{background:var(--forest);border-color:var(--forest)}
+  details[open] summary .pm::before{background:var(--ivory)}
+  details[open] summary .pm::after{display:none}
+  details p{color:var(--muted);padding:0 58px 26px 46px;font-size:15.5px}
+
+  /* =========================================================
+     MAP / VISIT
+     ========================================================= */
+  .visit{padding:130px 0 140px}
+  .visit-head{text-align:center;margin-bottom:50px}
+  .visit-head .eyebrow::before{content:"";width:48px;height:1px;background:currentColor;opacity:.7}
+  .visit-head h2{margin-top:18px;color:var(--forest-deep)}
+  .map-shell{
+    position:relative;height:620px;border-radius:40px;overflow:hidden;
+    box-shadow:var(--shadow-soft);border:10px solid #fff;
+  }
+  .map-shell iframe{
+    width:100%;height:100%;border:0;display:block;
+    filter:grayscale(.55) sepia(.25) contrast(.95) brightness(1.02);
+  }
+  .map-card{
+    position:absolute;left:30px;top:30px;width:370px;
+    background:var(--ivory);border-radius:28px;padding:32px;
+    box-shadow:0 30px 60px -25px rgba(20,39,31,.45);
+    display:flex;flex-direction:column;
+  }
+  .map-card h3{font-size:28px;color:var(--forest-deep);margin:10px 0 16px}
+  .info{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+  .info .ic{width:40px;height:40px;border-radius:12px;background:var(--sage-soft);color:var(--forest);display:grid;place-items:center;flex:none}
+  .info small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .info b{font-weight:600;font-size:15px}
+  .map-card .btn{justify-content:center}
+  .transit{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+  .transit span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--cream);color:var(--forest)}
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  footer{background:var(--forest-deep);color:var(--sage-soft);padding-top:90px;overflow:hidden;position:relative}
+  .cta-strip{
+    display:flex;justify-content:space-between;align-items:center;gap:30px;
+    padding:44px 48px;border-radius:32px;
+    background:linear-gradient(120deg,var(--saffron),#E3A35C);
+    color:var(--forest-deep);
+  }
+  .cta-strip h3{font-size:clamp(28px,3vw,40px)}
+  .cta-strip p{font-size:15px;color:var(--forest-deep);opacity:.75;margin-top:6px}
+  .cta-strip .btn{background:var(--forest-deep);color:var(--ivory)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:50px;padding:80px 0 50px}
+  .foot-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .foot-brand .logo-disc{width:64px;height:64px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;overflow:hidden}
+  .foot-brand .logo-disc img{width:54px;mix-blend-mode:multiply}
+  .foot-brand b{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--ivory)}
+  footer p{font-size:14.5px;color:var(--sage)}
+  footer h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--saffron);margin-bottom:20px}
+  footer ul{list-style:none;display:grid;gap:12px;font-size:15px}
+  .socials{display:flex;gap:10px;margin-top:24px}
+  .socials a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(251,248,241,.18);display:grid;place-items:center;color:var(--ivory)}
+  .newsletter{display:flex;margin-top:18px;background:rgba(251,248,241,.06);border:1px solid rgba(251,248,241,.14);border-radius:999px;padding:6px}
+  .newsletter input{flex:1;background:transparent;border:0;outline:0;color:var(--ivory);padding:0 16px;font:inherit;font-size:14px}
+  .newsletter button{border:0;background:var(--saffron);color:var(--forest-deep);font-weight:700;padding:12px 18px;border-radius:999px;font-family:inherit}
+  .wordmark{
+    font-family:var(--serif);font-weight:600;line-height:.8;
+    font-size:clamp(120px,23vw,340px);letter-spacing:-.05em;text-align:center;
+    color:transparent;-webkit-text-stroke:1.2px rgba(190,149,88,.35);
+    margin-bottom:-0.12em;user-select:none;
+  }
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    padding:24px 0;border-top:1px solid rgba(251,248,241,.1);font-size:13px;color:var(--sage);
+    position:relative;z-index:2;background:var(--forest-deep);
+  }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width:1080px){
+    .nav-links{display:none}
+    .hero-grid,.about-grid,.hours-grid,.faq-grid,.reviews-grid{grid-template-columns:1fr}
+    .hero-art{height:520px}
+    .explore-grid{grid-template-columns:repeat(2,1fr)}
+    .score-card{position:relative;top:0}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .reviews-head{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 20px}
+    .explore-grid,.review-cols{grid-template-columns:1fr;columns:1}
+    .hours{margin:0;border-radius:36px}
+    .tt-scale,.tt-row{grid-template-columns:80px 1fr 96px;gap:10px}
+    .map-card{position:relative;inset:auto;width:auto;margin:-60px 14px 0}
+    .map-shell{height:auto;overflow:visible;border:0;box-shadow:none}
+    .map-shell iframe{height:360px;border-radius:28px}
+    .cta-strip{flex-direction:column;align-items:flex-start}
+    .foot-grid{grid-template-columns:1fr}
+    .arch{width:320px;height:440px}
+    .arch img{width:290px}
+    .about-media{height:520px}
+    .stats{grid-template-columns:1fr}
+    .stat + .stat{border-left:0;padding-left:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     NAV
+     ========================================================= -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="brand">
+      <img src="images/logo.png" alt="Samrat logo" />
+      <div>
+        <div class="brand-name">Samrat</div>
+        <div class="brand-sub">Indian Restaurant · NL</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#">Menu</a>
+      <a href="#">Order Online</a>
+      <a href="#">Gallery</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#" class="lang">EN <span>/ NL</span></a>
+      <a href="#" class="btn btn-primary">Reserve a table</a>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Indian heritage · Dutch home</span>
+      <h1>Samrat
+        <span class="line2">a royal Indian table in the Netherlands</span>
+      </h1>
+      <p class="lead">Slow-cooked curries, smoky clay-oven tandoori and recipes passed down three generations — served with warm Dutch hospitality.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-primary">Reserve a table
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        </a>
+        <a href="#" class="btn btn-ghost">Order online →</a>
+        <a href="#" class="link-underline">View menu</a>
+      </div>
+      <div class="hero-proof">
+        <div class="avatars">
+          <span style="background:#B24A33">M</span>
+          <span style="background:#1F3A2E">J</span>
+          <span style="background:#D98A3A">S</span>
+          <span style="background:#6E7F64">+</span>
+        </div>
+        <div>
+          <strong>Loved by 600+ guests</strong>
+          <small>Rated 4.8 on Google · Amsterdam’s cosy Indian kitchen</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="arch">
+        <img src="images/logo.png" alt="Samrat emblem portrait" />
+      </div>
+
+      <div class="seal">
+        <svg viewBox="0 0 118 118">
+          <defs><path id="c1" d="M59,59 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <text font-family="Manrope" font-size="9.5" font-weight="700" letter-spacing="3.2" fill="#F3DCBF">
+            <textPath href="#c1">AUTHENTIC · INDIAN · SINCE 2009 · </textPath>
+          </text>
+        </svg>
+        <b>S</b>
+      </div>
+
+      <div class="float-chip chip-rating">
+        <div class="g-badge">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        </div>
+        <div><strong>4.8 <span class="stars" style="font-size:12px">★★★★★</span></strong><small>612 Google reviews</small></div>
+      </div>
+
+      <div class="float-chip chip-open">
+        <span class="dot-live"></span>
+        <div><strong>Open tonight</strong><small>Today 17:00 – 22:45</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Explore band -->
+  <div class="explore">
+    <div class="wrap explore-grid">
+      <a href="#" class="explore-card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg></span>
+        <span><b>About Us</b><small>Our story</small></span><span class="arr">↗</span>
+      </a>
+      <a href="#" class="explore-card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span>
+        <span><b>Gallery</b><small>Food & ambience</small></span><span class="arr">↗</span>
+      </a>
+      <a href="#" class="explore-card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
+        <span><b>Blog</b><small>Spice stories</small></span><span class="arr">↗</span>
+      </a>
+      <a href="#faq" class="explore-card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span>
+        <span><b>FAQ</b><small>Get help</small></span><span class="arr">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee ribbon -->
+<div style="overflow:hidden;padding:14px 0 6px">
+  <div class="ribbon">
+    <div>
+      <span>Butter Chicken</span><i>✦</i><span>Lamb Biryani</span><i>✦</i><span>Paneer Tikka</span><i>✦</i><span>Garlic Naan</span><i>✦</i><span>Dal Makhani</span><i>✦</i><span>Tandoori Prawns</span><i>✦</i><span>Mango Lassi</span><i>✦</i><span>Rogan Josh</span><i>✦</i><span>Butter Chicken</span><i>✦</i><span>Lamb Biryani</span><i>✦</i><span>Paneer Tikka</span><i>✦</i>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     ABOUT
+     ========================================================= -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-media">
+      <div class="about-main" role="img" aria-label="Copper pot curries with basmati rice"></div>
+      <div class="about-stamp">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="c2" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+          <text font-family="Manrope" font-size="9" font-weight="700" letter-spacing="3" fill="#1F3A2E">
+            <textPath href="#c2">EST. NETHERLANDS · AUTHENTIC SAMRAT · </textPath>
+          </text>
+        </svg>
+        <b>S</b>
+      </div>
+      <div class="about-side">
+        <div class="big">3 Gen</div>
+        <p>of family recipes — guarded, refined and still cooked by hand every single day.</p>
+        <div class="sig">— Chef Rajesh & family</div>
+      </div>
+    </div>
+
+    <div class="about-copy">
+      <span class="eyebrow">Our story</span>
+      <h2>Where Indian royal kitchens meet <em>Dutch warmth</em></h2>
+      <p>Born from a cherished family culinary lineage, <strong>Samrat</strong> brings the timeless aromas of India’s royal kitchens to a warm, welcoming table in the heart of the Netherlands. Every dish begins with whole spices hand-roasted each morning.</p>
+      <p>Whether you’re gathering for a slow evening feast or sharing fragrant biryanis with friends, our philosophy stays simple: unhurried craft, honest ingredients, and hospitality that feels like coming home.</p>
+      <div class="stats">
+        <div class="stat"><b>25<sup>+</sup></b><span>Whole spices</span><small>Roasted fresh daily</small></div>
+        <div class="stat"><b>480°C</b><span>Clay tandoor</span><small>Charcoal-fired oven</small></div>
+        <div class="stat"><b>15<sup>yrs</sup></b><span>In the Netherlands</span><small>Serving since 2009</small></div>
+      </div>
+      <div class="about-ctas">
+        <a href="#" class="btn btn-primary">Discover our kitchen →</a>
+        <a href="#" class="link-underline">Explore the menu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     OPENING HOURS
+     ========================================================= -->
+<section class="hours" id="hours">
+  <div class="wrap hours-grid">
+    <div class="hours-intro">
+      <span class="eyebrow light">Opening hours</span>
+      <h2>The tandoor is warm, <em>the table is set.</em></h2>
+      <p>Join us for a relaxed lunch on weekends or a long, candle-lit dinner any evening of the week — except Mondays, when the spices rest.</p>
+
+      <div class="status-card">
+        <div class="clock"></div>
+        <div>
+          <span class="pill"><span class="dot-live"></span> Open now</span>
+          <h3>Until 22:45 tonight</h3>
+          <small>Last kitchen orders at 22:00</small>
+        </div>
+      </div>
+
+      <div class="hours-notes">
+        <div class="note"><b>🥡 Takeaway & delivery</b><small>Daily from 16:30 via our site</small></div>
+        <div class="note"><b>🎉 Holidays</b><small>Open on Christmas & King’s Day</small></div>
+      </div>
+    </div>
+
+    <div class="timetable">
+      <div class="tt-head">
+        <h3>This week at Samrat</h3>
+        <a href="#" class="link-underline" style="font-size:14px">Book now →</a>
+      </div>
+      <div class="tt-scale">
+        <span>DAY</span>
+        <div class="ticks"><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+        <span style="text-align:right">HOURS</span>
+      </div>
+
+      <!-- Track spans 12:00 → 24:00 (12h). left = (start-12)/12, width = duration/12 -->
+      <div class="tt-row closed">
+        <span class="tt-day">Monday</span>
+        <div class="tt-track"></div>
+        <span class="tt-time">Closed</span>
+      </div>
+      <div class="tt-row">
+        <span class="tt-day">Tuesday</span>
+        <div class="tt-track"><span class="tt-bar dinner" style="left:41.6%;width:43.8%"></span></div>
+        <span class="tt-time">17:00 – 22:15</span>
+      </div>
+      <div class="tt-row">
+        <span class="tt-day">Wednesday</span>
+        <div class="tt-track"><span class="tt-bar dinner" style="left:41.6%;width:43.8%"></span></div>
+        <span class="tt-time">17:00 – 22:15</span>
+      </div>
+      <div class="tt-row">
+        <span class="tt-day">Thursday</span>
+        <div class="tt-track"><span class="tt-bar dinner" style="left:41.6%;width:43.8%"></span></div>
+        <span class="tt-time">17:00 – 22:15</span>
+      </div>
+      <div class="tt-row today">
+        <span class="tt-day">Friday</span>
+        <div class="tt-track"><span class="tt-bar dinner" style="left:41.6%;width:47.9%"></span></div>
+        <span class="tt-time">17:00 – 22:45</span>
+      </div>
+      <div class="tt-row">
+        <span class="tt-day">Saturday</span>
+        <div class="tt-track"><span class="tt-bar" style="left:0;width:25%"></span><span class="tt-bar dinner" style="left:41.6%;width:47.9%"></span></div>
+        <span class="tt-time">12–15 · 17–22:45</span>
+      </div>
+      <div class="tt-row">
+        <span class="tt-day">Sunday</span>
+        <div class="tt-track"><span class="tt-bar" style="left:0;width:25%"></span><span class="tt-bar dinner" style="left:41.6%;width:41.7%"></span></div>
+        <span class="tt-time">12–15 · 17–22:00</span>
+      </div>
+
+      <div class="tt-legend">
+        <span><i style="background:var(--sage)"></i>Lunch</span>
+        <span><i style="background:var(--forest)"></i>Dinner</span>
+        <span><i style="background:repeating-linear-gradient(45deg,var(--sand) 0 3px,transparent 3px 6px);border:1px solid var(--sand)"></i>Closed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     GOOGLE REVIEWS
+     ========================================================= -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="reviews-head">
+      <div>
+        <span class="eyebrow">Guest stories</span>
+        <h2>Kind words from <em>our tables</em> on Google</h2>
+      </div>
+      <a href="#" class="btn btn-ghost">See all reviews on Google ↗</a>
+    </div>
+
+    <div class="reviews-grid">
+      <aside class="score-card">
+        <div class="score-top">
+          <svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Google Reviews
+        </div>
+        <div class="score-big">4.8<span>/5</span></div>
+        <div class="stars">★★★★★</div>
+        <p class="sub">Based on 612 verified reviews</p>
+        <div class="bars">
+          <div>5<i style="--w:86%"></i>86%</div>
+          <div>4<i style="--w:9%"></i>9%</div>
+          <div>3<i style="--w:3%"></i>3%</div>
+          <div>2<i style="--w:1%"></i>1%</div>
+          <div>1<i style="--w:1%"></i>1%</div>
+        </div>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center">Write a review</a>
+      </aside>
+
+      <div class="review-cols">
+        <article class="review feature">
+          <div class="review-top"><span class="stars">★★★★★</span><small style="color:var(--sage)">2 weeks ago</small></div>
+          <p>“The best butter chicken we’ve had outside of India. Warm staff, beautiful room and the naan comes out of the tandoor still blistered.”</p>
+          <span class="tag">Butter Chicken</span><span class="tag">Garlic Naan</span>
+          <div class="who"><span class="av" style="background:#D98A3A">MV</span><div><b>Marloes de Vries</b><small>Local Guide · 84 reviews</small></div></div>
+        </article>
+
+        <article class="review">
+          <div class="review-top"><span class="stars">★★★★★</span><small style="color:var(--muted)">1 month ago</small></div>
+          <p>“Celebrated our anniversary here. They surprised us with mango kulfi and a candle — such a thoughtful touch.”</p>
+          <div class="who"><span class="av" style="background:#1F3A2E">AK</span><div><b>Arjun Kapoor</b><small>12 reviews</small></div></div>
+        </article>
+
+        <article class="review tinted">
+          <div class="review-top"><span class="stars">★★★★★</span><small style="color:var(--muted)">3 weeks ago</small></div>
+          <p>“Great vegan options and they adjusted the spice level perfectly for our kids. The lamb biryani is a must.”</p>
+          <span class="tag">Family friendly</span>
+          <div class="who"><span class="av" style="background:#B24A33">SJ</span><div><b>Sophie Jansen</b><small>Local Guide · 210 reviews</small></div></div>
+        </article>
+
+        <article class="review">
+          <div class="review-top"><span class="stars">★★★★★</span><small style="color:var(--muted)">2 months ago</small></div>
+          <p>“Ordered takeaway on a rainy evening — arrived hot, beautifully packed and full of flavour. Our new Friday ritual.”</p>
+          <div class="who"><span class="av" style="background:#6E7F64">TB</span><div><b>Thomas Bakker</b><small>36 reviews</small></div></div>
+        </article>
+
+        <article class="review">
+          <div class="review-top"><span class="stars">★★★★☆</span><small style="color:var(--muted)">1 month ago</small></div>
+          <p>“Cosy interior with lovely details. Paneer tikka was smoky and perfectly charred. Book ahead on weekends!”</p>
+          <div class="who"><span class="av" style="background:#BE9558">LM</span><div><b>Lena Müller</b><small>Local Guide · 57 reviews</small></div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FAQ
+     ========================================================= -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-intro">
+      <span class="eyebrow">FAQ</span>
+      <h2>Good questions, <em>honest answers</em></h2>
+      <p>Everything you might want to know before your visit — from spice levels to private dining.</p>
+
+      <div class="help-card">
+        <h3>Still curious?</h3>
+        <p>Our team is happy to help with reservations, allergies or group bookings.</p>
+        <div class="row">
+          <a href="#" class="btn">Call +31 20 123 4567</a>
+          <a href="#" class="btn o">Email us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <details open>
+        <summary><span class="num">01</span>Do I need to reserve a table?<span class="pm"></span></summary>
+        <p>Walk-ins are always welcome, but we recommend reserving for Friday and Saturday evenings. You can book online in under a minute or give us a call.</p>
+      </details>
+      <details>
+        <summary><span class="num">02</span>Do you offer vegetarian, vegan & gluten-free dishes?<span class="pm"></span></summary>
+        <p>Absolutely. Nearly half our menu is vegetarian, with clearly marked vegan and gluten-free options. Just let us know about any allergies.</p>
+      </details>
+      <details>
+        <summary><span class="num">03</span>Can I choose how spicy my food is?<span class="pm"></span></summary>
+        <p>Yes — every curry can be prepared mild, medium, hot or “Samrat hot”. Our team is happy to recommend dishes for every palate.</p>
+      </details>
+      <details>
+        <summary><span class="num">04</span>Do you deliver or offer takeaway?<span class="pm"></span></summary>
+        <p>We offer takeaway daily from 16:30 and delivery within a 6 km radius. Order directly through our website for the best prices.</p>
+      </details>
+      <details>
+        <summary><span class="num">05</span>Can you host private events or large groups?<span class="pm"></span></summary>
+        <p>Our private dining room seats up to 40 guests — perfect for birthdays, weddings or corporate dinners, with custom set menus.</p>
+      </details>
+      <details>
+        <summary><span class="num">06</span>Is there parking nearby?<span class="pm"></span></summary>
+        <p>Paid street parking is available directly outside, and a public garage is a 3-minute walk away. We’re also well connected by tram.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISIT / MAP
+     ========================================================= -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="visit-head">
+      <span class="eyebrow">Find us</span>
+      <h2>Come hungry, <em>leave happy</em></h2>
+    </div>
+
+    <div class="map-shell">
+      <iframe
+        title="Samrat on Google Maps"
+        src="https://maps.google.com/maps?q=Samrat%20Indian%20Restaurant%20Netherlands&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+      <div class="map-card">
+        <span class="eyebrow">Visit Samrat</span>
+        <h3>A little piece of India, around the corner.</h3>
+
+        <div class="info">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><small>Address</small><b>Stationsstraat 12, 1012 AB Amsterdam</b></div>
+        </div>
+        <div class="info">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+          <div><small>Phone</small><b>+31 20 123 4567</b></div>
+        </div>
+        <div class="info">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <div><small>Email</small><b>hello@samrat.nl</b></div>
+        </div>
+        <div class="transit"><span>🚋 Tram 2 · 12</span><span>🚲 Bike parking</span><span>♿ Accessible</span></div>
+        <a href="#" class="btn btn-primary">Get directions ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer>
+  <div class="wrap">
+    <div class="cta-strip">
+      <div>
+        <h3>Your table is waiting.</h3>
+        <p>Reserve in seconds — or order a feast to enjoy at home.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#" class="btn">Reserve a table</a>
+        <a href="#" class="btn" style="background:transparent;border-color:rgba(20,39,31,.35);color:var(--forest-deep)">Order online</a>
+      </div>
+    </div>
+
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="logo-disc"><img src="images/logo.png" alt="" /></span>
+          <b>Samrat</b>
+        </div>
+        <p>Royal Indian flavours, cooked with love and served with Dutch warmth since 2009.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.8 0-4 1.7-4 4v2H7v4h3v8h4v-8h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"/></svg></a>
+          <a href="#" aria-label="TripAdvisor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M3 8h18M12 8l-1.5 2M12 8l1.5 2"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#">Menu</a></li><li><a href="#">Order online</a></li><li><a href="#">Gallery</a></li><li><a href="#">Blog</a></li><li><a href="#">Private dining</a></li></ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul><li>Mon — Closed</li><li>Tue–Thu · 17:00–22:15</li><li>Fri · 17:00–22:45</li><li>Sat · 12–15 / 17–22:45</li><li>Sun · 12–15 / 17–22:00</li></ul>
+      </div>
+      <div>
+        <h4>Stay in the loop</h4>
+        <p>Seasonal menus, festival specials and the occasional secret recipe.</p>
+        <form class="newsletter" onsubmit="return false">
+          <input type="email" placeholder="Your email address" />
+          <button>Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="wordmark">Samrat</div>
+
+  <div class="wrap foot-bottom">
+    <span>© 2026 Samrat Indian Restaurant · KvK 12345678</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Allergen info</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
