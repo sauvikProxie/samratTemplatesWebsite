@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Samrat — The Samrat Gazette · Indian Restaurant in the Netherlands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     DESIGN TOKENS — "Riso Gazette"
+     ========================================================= */
+  :root{
+    /* paper & ink */
+    --paper:#EEEBE3;
+    --paper-shade:#E3E0D8;
+    --ink:#18171C;
+    --ink-soft:#45434B;
+    --ink-faint:#7A7782;
+
+    /* riso drums */
+    --purple:#765BA7;
+    --purple-deep:#5A4388;
+    --purple-tint:#CFC5E2;
+    --yellow:#FFE800;
+    --yellow-tint:#FFF5A3;
+
+    /* rules */
+    --rule:var(--ink);
+    --rule-soft:rgba(24,23,28,.28);
+
+    /* type */
+    --display:"Anton", "Impact", sans-serif;
+    --body:"Work Sans", system-ui, sans-serif;
+    --quote:"Libre Caslon Text", Georgia, serif;
+
+    /* layout */
+    --page:1320px;
+    --gutter:32px;
+  }
+
+  /* =========================================================
+     BASE
+     ========================================================= */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .page{max-width:var(--page);margin:0 auto;padding:0 var(--gutter)}
+
+  /* =========================================================
+     SHARED ATOMS
+     ========================================================= */
+  /* misregistered display type: ink + offset purple + offset yellow */
+  .misreg{
+    text-shadow:
+      3px 2px 0 var(--purple),
+      -3px -2px 0 var(--yellow);
+  }
+  .misreg-yellow{text-shadow:5px 4px 0 var(--yellow)}
+
+  .kicker{
+    display:inline-block;
+    font-family:var(--body);font-size:12px;font-weight:800;
+    letter-spacing:.2em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);
+    padding:4px 10px 3px;
+  }
+  .kicker.purple{background:var(--purple)}
+  .kicker.yellow{background:var(--yellow);color:var(--ink)}
+
+  /* section flag: a full-width ruled band announcing the "page" */
+  .section-flag{
+    display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+    border-top:6px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding:10px 0 8px;margin-bottom:36px;
+    font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .section-flag .flag-title{
+    font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.04em;line-height:1;
+  }
+  .section-flag .flag-meta{color:var(--ink-soft)}
+
+  h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+  h2{font-size:clamp(44px,5.6vw,84px)}
+
+  .deck{
+    font-family:var(--quote);font-style:italic;font-size:22px;line-height:1.4;color:var(--ink-soft);
+  }
+
+  .btn{
+    display:inline-block;
+    font-family:var(--body);font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    padding:14px 22px 13px;
+    border:2px solid var(--ink);
+    background:var(--ink);color:var(--paper);
+  }
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.yellow{background:var(--yellow);color:var(--ink)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px}
+
+  .stars{color:var(--purple);letter-spacing:2px}
+
+  /* halftone dot fields */
+  .halftone-purple{
+    background-image:radial-gradient(var(--purple) 1.3px, transparent 1.8px);
+    background-size:7px 7px;
+  }
+  .halftone-yellow{
+    background-image:radial-gradient(var(--yellow) 2px, transparent 2.6px);
+    background-size:8px 8px;
+  }
+
+  /* duotone photo frame: purple shadows, yellow (or paper) highlights */
+  .duotone{
+    position:relative;overflow:hidden;
+    background:var(--yellow);
+    border:2px solid var(--ink);
+  }
+  .duotone img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(1) contrast(1.25) brightness(1.05);
+    mix-blend-mode:multiply;
+  }
+  .duotone::after{
+    content:"";position:absolute;inset:0;
+    background:var(--purple);
+    mix-blend-mode:lighten;
+  }
+  .duotone.on-paper{background:var(--paper)}
+
+  figcaption{
+    font-size:13px;line-height:1.5;color:var(--ink-soft);
+    padding-top:10px;margin-top:2px;border-top:1px solid var(--rule-soft);
+  }
+  figcaption b{color:var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-right:6px}
+
+  /* =========================================================
+     MASTHEAD / HEADER
+     ========================================================= */
+  .masthead{padding-top:18px}
+
+  .masthead-top{
+    display:flex;justify-content:space-between;gap:20px;
+    font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+    padding-bottom:12px;
+  }
+
+  .masthead-title{
+    display:grid;grid-template-columns:200px 1fr 200px;align-items:center;gap:28px;
+    border-top:2px solid var(--rule);
+    padding:16px 0 10px;
+  }
+  .ear{
+    border:2px solid var(--ink);
+    padding:12px 14px;
+    font-size:12px;line-height:1.45;
+    position:relative;
+  }
+  .ear::before{ /* offset second-ink border (misregistration) */
+    content:"";position:absolute;inset:-6px 6px 6px -6px;
+    border:2px solid var(--purple);
+    pointer-events:none;
+  }
+  .ear-logo{
+    display:flex;align-items:center;gap:12px;
+    background:var(--yellow);
+  }
+  .ear-logo img{width:64px;height:64px;object-fit:cover;object-position:top;mix-blend-mode:multiply}
+  .ear-logo span{font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .ear-rating{text-align:center}
+  .ear-rating b{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1}
+  .ear-rating small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+  .wordmark{
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(96px,21vw,300px);
+    line-height:.82;text-align:center;letter-spacing:.02em;
+    color:var(--ink);
+    text-shadow:
+      7px 5px 0 var(--purple),
+      -5px -3px 0 var(--yellow);
+  }
+  .wordmark-sub{
+    text-align:center;margin-top:10px;
+    font-family:var(--quote);font-style:italic;font-size:18px;color:var(--ink-soft);
+  }
+
+  .dateline{
+    display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px;
+    border-top:4px double var(--rule);
+    border-bottom:1px solid var(--rule);
+    margin-top:14px;padding:9px 0 8px;
+    font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .dateline .price{background:var(--yellow);padding:0 8px}
+
+  .main-nav{border-bottom:3px solid var(--rule)}
+  .main-nav ul{
+    display:flex;align-items:center;flex-wrap:wrap;
+  }
+  .main-nav li{border-right:1px solid var(--rule-soft)}
+  .main-nav li:last-child{border-right:0;margin-left:auto}
+  .main-nav a{
+    display:block;padding:12px 18px 11px;
+    font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .main-nav li:first-child a{padding-left:0}
+  .main-nav a.current{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--purple)}
+  .main-nav .lang{color:var(--ink-soft)}
+  .main-nav .nav-cta{background:var(--purple);color:var(--paper);padding:12px 18px 11px}
+
+  /* =========================================================
+     HERO — FRONT PAGE
+     ========================================================= */
+  .front{padding:40px 0 80px}
+  .front-grid{
+    display:grid;grid-template-columns:1.55fr 1fr;gap:0;
+  }
+  .front-lead{padding-right:36px;border-right:1px solid var(--rule)}
+  .front-side{padding-left:36px}
+
+  .front-lead h1{
+    font-size:clamp(56px,7.4vw,118px);
+    margin:18px 0 20px;
+    line-height:.9;
+  }
+  .front-lead h1 .hl{background:var(--yellow);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .front-lead .deck{max-width:640px;margin-bottom:26px}
+
+  .byline{
+    display:flex;gap:18px;flex-wrap:wrap;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:8px 0 7px;margin-bottom:22px;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+  }
+
+  .columns-3{
+    column-count:3;column-gap:28px;column-rule:1px solid var(--rule-soft);
+    font-size:15.5px;line-height:1.62;text-align:justify;hyphens:auto;
+  }
+  .columns-3 p + p{text-indent:1.4em}
+  .columns-3 p:first-child::first-letter{
+    font-family:var(--display);float:left;font-size:64px;line-height:.85;
+    margin:6px 8px 0 0;color:var(--purple);
+  }
+
+  .front-actions{margin-top:30px;padding-top:22px;border-top:1px solid var(--rule)}
+
+  .front-photo .duotone{height:430px}
+  .front-photo figcaption{margin-bottom:24px}
+
+  .tonight-box{
+    border:2px solid var(--ink);
+    padding:18px 20px;position:relative;
+  }
+  .tonight-box::before{
+    content:"";position:absolute;inset:5px -7px -7px 5px;
+    border:2px solid var(--yellow);pointer-events:none;
+  }
+  .tonight-box h3{font-size:30px;margin:10px 0 6px}
+  .tonight-box p{font-size:14px;color:var(--ink-soft)}
+
+  .ticker{
+    border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:12px 0 11px;margin-top:56px;
+    display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;
+    font-family:var(--display);font-size:22px;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .ticker .label{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.2em;background:var(--purple);color:var(--paper);padding:3px 8px}
+  .ticker i{font-style:normal;color:var(--purple)}
+
+  /* =========================================================
+     ABOUT — FEATURE ARTICLE
+     ========================================================= */
+  .feature{padding:30px 0 90px}
+  .feature-head{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:36px;
+  }
+  .feature-head h2 em{font-style:normal;color:var(--purple)}
+
+  .feature-grid{
+    display:grid;grid-template-columns:2.1fr 1fr;
+    border-top:1px solid var(--rule);
+  }
+  .feature-body{padding:28px 36px 0 0;border-right:1px solid var(--rule)}
+  .feature-side{padding:28px 0 0 36px}
+
+  .feature-photo{margin-bottom:28px}
+  .feature-photo .duotone{height:380px}
+
+  .columns-2{
+    column-count:2;column-gap:36px;column-rule:1px solid var(--rule-soft);
+    font-size:16.5px;line-height:1.65;
+  }
+  .columns-2 p{margin-bottom:14px}
+  .dropcap::first-letter{
+    font-family:var(--display);float:left;
+    font-size:118px;line-height:.8;margin:8px 12px 0 0;
+    color:var(--ink);
+    text-shadow:4px 3px 0 var(--yellow);
+  }
+  .columns-2 strong{font-weight:700}
+
+  .pullquote{
+    break-inside:avoid;
+    margin:18px 0 18px;padding:16px 0;
+    border-top:3px solid var(--purple);border-bottom:1px solid var(--purple);
+    font-family:var(--quote);font-style:italic;font-size:24px;line-height:1.35;color:var(--purple-deep);
+  }
+  .pullquote cite{display:block;margin-top:10px;font-family:var(--body);font-style:normal;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+
+  .numbers{border:2px solid var(--ink)}
+  .numbers h3{
+    font-size:22px;letter-spacing:.06em;
+    background:var(--ink);color:var(--paper);padding:10px 16px 8px;
+  }
+  .numbers li{
+    display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;
+    padding:14px 16px;border-top:1px solid var(--rule-soft);
+  }
+  .numbers li:first-of-type{border-top:0}
+  .numbers b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--purple)}
+  .numbers span{font-size:14px;font-weight:700;display:block;line-height:1.3}
+  .numbers small{font-size:12.5px;color:var(--ink-soft)}
+
+  .side-note{
+    margin-top:24px;padding:18px;
+    font-size:14px;
+  }
+  .side-note.halftone-yellow{border:2px solid var(--ink)}
+  .side-note p{background:var(--paper);padding:14px 16px;border:1px solid var(--ink)}
+  .side-note b{display:block;font-family:var(--display);font-weight:400;font-size:22px;text-transform:uppercase;margin-bottom:4px}
+
+  /* =========================================================
+     OPENING HOURS — CLASSIFIEDS
+     ========================================================= */
+  .classifieds{
+    padding:80px 0 90px;
+    background:var(--paper-shade);
+    border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);
+  }
+  .classifieds .section-flag{border-top-color:var(--purple)}
+  .classifieds-intro{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:36px;
+  }
+  .classifieds-intro p{font-size:17px;color:var(--ink-soft);max-width:520px}
+
+  .classified-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:3px solid var(--rule);border-left:1px solid var(--rule);
+  }
+  .ad{
+    border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:22px 22px 24px;background:var(--paper);
+  }
+  .ad h3{font-size:26px;margin-bottom:8px}
+  .ad p{font-size:14.5px;color:var(--ink-soft)}
+  .ad .ad-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+
+  .ad-timetable{grid-column:span 2;grid-row:span 2;padding:26px 28px}
+  .ad-timetable h3{font-size:40px;margin-bottom:4px}
+  .ad-timetable .ad-sub{font-family:var(--quote);font-style:italic;color:var(--ink-soft);margin-bottom:16px}
+
+  .timetable{width:100%;border-collapse:collapse}
+  .timetable th,.timetable td{padding:11px 0 10px;border-bottom:1px dotted var(--ink);vertical-align:baseline}
+  .timetable th{
+    text-align:left;font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.04em;text-transform:uppercase;
+    width:44%;
+  }
+  .timetable td{text-align:right;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+  .timetable td small{display:block;font-size:12px;font-weight:500;color:var(--ink-faint)}
+  .timetable tr.closed td{font-family:var(--quote);font-style:italic;font-weight:400;color:var(--purple)}
+  .timetable tr.closed th{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--purple);text-decoration-thickness:2px}
+  .timetable tr.today th,.timetable tr.today td{background:var(--yellow)}
+  .timetable tr.today th{padding-left:10px}
+  .timetable tr.today td{padding-right:10px}
+  .timetable .today-flag{
+    display:inline-block;margin-left:10px;vertical-align:4px;
+    font-family:var(--body);font-size:10px;font-weight:800;letter-spacing:.18em;
+    background:var(--ink);color:var(--yellow);padding:2px 6px;
+  }
+
+  .ad-open{background:var(--purple);color:var(--paper)}
+  .ad-open .ad-tag{color:var(--yellow)}
+  .ad-open p{color:var(--purple-tint)}
+  .ad-open h3{font-size:34px}
+
+  .ad-halftone{position:relative}
+  .ad-halftone .ht{height:90px;margin:-22px -22px 18px;border-bottom:1px solid var(--rule)}
+
+  /* =========================================================
+     REVIEWS — LETTERS TO THE EDITOR
+     ========================================================= */
+  .letters{padding:90px 0}
+  .letters-head{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end;margin-bottom:40px;
+  }
+  .letters-head h2 em{font-style:normal;background:var(--yellow);padding:0 .1em}
+
+  .score-strip{
+    display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+    border:2px solid var(--ink);padding:16px 20px;
+  }
+  .score-strip .big{
+    font-family:var(--display);font-size:84px;line-height:.85;color:var(--ink);
+    text-shadow:4px 3px 0 var(--purple);
+  }
+  .score-strip .big span{font-size:30px;color:var(--ink-faint);text-shadow:none}
+  .score-strip p{font-size:14px;color:var(--ink-soft)}
+  .score-strip strong{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+
+  .letter-cols{
+    column-count:3;column-gap:40px;column-rule:1px solid var(--rule);
+    border-top:3px solid var(--rule);padding-top:28px;
+  }
+  .letter{break-inside:avoid;margin-bottom:30px;padding-bottom:26px;border-bottom:1px solid var(--rule-soft)}
+  .letter-meta{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);
+    margin-bottom:10px;
+  }
+  .letter h3{font-size:28px;margin-bottom:10px}
+  .letter .salutation{font-family:var(--quote);font-style:italic;color:var(--ink-soft);margin-bottom:6px}
+  .letter blockquote{font-size:16px;line-height:1.62}
+  .letter .signed{
+    margin-top:14px;font-family:var(--quote);font-style:italic;font-size:15px;
+  }
+  .letter .signed b{font-family:var(--body);font-style:normal;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .letter .signed small{display:block;font-family:var(--body);font-style:normal;font-size:12.5px;color:var(--ink-faint)}
+
+  .letter.star-letter{background:var(--purple);color:var(--paper);padding:22px 22px 24px;border-bottom:0}
+  .letter.star-letter .letter-meta,.letter.star-letter .salutation,.letter.star-letter .signed small{color:var(--purple-tint)}
+  .letter.star-letter .stars{color:var(--yellow)}
+  .letter.star-letter h3{color:var(--yellow)}
+  .letter.star-letter blockquote{font-family:var(--quote);font-size:20px;line-height:1.45}
+
+  .letters-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px}
+  .letters-foot p{font-family:var(--quote);font-style:italic;color:var(--ink-soft)}
+
+  /* =========================================================
+     FAQ — THE INTERVIEW
+     ========================================================= */
+  .interview{
+    padding:90px 0;
+    border-top:2px solid var(--rule);
+  }
+  .interview-grid{display:grid;grid-template-columns:1fr 2fr;gap:0}
+  .interview-intro{padding-right:40px;border-right:1px solid var(--rule)}
+  .interview-intro h2{margin:16px 0 18px}
+  .interview-intro .deck{font-size:19px;margin-bottom:30px}
+
+  .ask-box{border:2px solid var(--ink);position:relative}
+  .ask-box::before{
+    content:"";position:absolute;inset:-6px -6px 6px 6px;border:2px solid var(--purple);pointer-events:none;
+  }
+  .ask-box .ht{height:70px;border-bottom:2px solid var(--ink)}
+  .ask-box-body{padding:20px}
+  .ask-box h3{font-size:30px;margin-bottom:6px}
+  .ask-box p{font-size:14.5px;color:var(--ink-soft);margin-bottom:16px}
+  .ask-box .btn{display:block;text-align:center;margin-top:8px}
+
+  .qa-list{
+    padding-left:40px;
+    column-count:2;column-gap:40px;column-rule:1px solid var(--rule-soft);
+  }
+  .qa{break-inside:avoid;padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid var(--rule-soft)}
+  .qa dt{
+    display:grid;grid-template-columns:34px 1fr;gap:8px;
+    font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1;text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .qa dd{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:15.5px;color:var(--ink-soft)}
+  .qa .q-mark{color:var(--purple)}
+  .qa .a-mark{font-family:var(--display);font-size:24px;line-height:1;color:var(--ink);background:var(--yellow);text-align:center;height:28px;padding-top:2px}
+
+  /* =========================================================
+     VISIT — WHERE TO FIND US
+     ========================================================= */
+  .visit{padding:20px 0 100px}
+  .visit-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:stretch}
+
+  .map-box{
+    position:relative;
+    border:4px solid var(--ink);
+    background:var(--yellow);
+    min-height:540px;
+  }
+  .map-box::before{ /* second-ink misregistered frame */
+    content:"";position:absolute;inset:8px -12px -12px 8px;
+    border:3px solid var(--purple);pointer-events:none;
+  }
+  .map-box iframe{
+    display:block;width:100%;height:100%;min-height:532px;border:0;
+    filter:grayscale(1) contrast(1.1);
+    mix-blend-mode:multiply;
+  }
+  .map-label{
+    position:absolute;left:-4px;top:-4px;z-index:2;
+    font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--ink);color:var(--yellow);padding:8px 14px 6px;
+  }
+
+  .visit-info h2{margin:14px 0 14px}
+  .visit-info .deck{font-size:19px;margin-bottom:24px}
+  .info-list{border-top:3px solid var(--rule);margin-bottom:22px}
+  .info-list li{
+    display:grid;grid-template-columns:110px 1fr;gap:14px;
+    padding:13px 0 12px;border-bottom:1px solid var(--rule-soft);
+  }
+  .info-list small{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);padding-top:3px}
+  .info-list b{font-weight:600;font-size:16px}
+  .transit{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .transit span{
+    font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid var(--ink);padding:5px 10px 4px;
+  }
+
+  /* =========================================================
+     FOOTER — BACK PAGE
+     ========================================================= */
+  .back-page{
+    background:var(--ink);color:var(--paper);
+    padding:70px 0 0;
+  }
+  .back-page .section-flag{border-top-color:var(--yellow);border-bottom-color:rgba(238,235,227,.4)}
+  .back-page .section-flag .flag-meta{color:var(--purple-tint)}
+
+  .back-cta{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;
+    padding-bottom:48px;border-bottom:1px solid rgba(238,235,227,.3);
+  }
+  .back-cta h2{
+    font-size:clamp(56px,7vw,110px);color:var(--paper);
+    text-shadow:5px 4px 0 var(--purple);
+  }
+  .back-cta h2 span{color:var(--yellow)}
+  .back-cta p{font-family:var(--quote);font-style:italic;font-size:20px;color:var(--purple-tint);margin-bottom:22px}
+  .back-cta .btn{border-color:var(--paper)}
+  .back-cta .btn.ghost{color:var(--paper)}
+
+  .back-columns{
+    display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;
+    border-bottom:1px solid rgba(238,235,227,.3);
+  }
+  .back-col{padding:36px 28px 40px;border-left:1px solid rgba(238,235,227,.3)}
+  .back-col:first-child{padding-left:0;border-left:0}
+  .back-col:last-child{padding-right:0}
+  .back-col h4{
+    font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--yellow);margin-bottom:14px;padding-bottom:8px;border-bottom:3px solid var(--purple);
+  }
+  .back-col p,.back-col li{font-size:14.5px;color:rgba(238,235,227,.8)}
+  .back-col li{padding:5px 0;border-bottom:1px dotted rgba(238,235,227,.25)}
+
+  .back-brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .back-brand .logo-plate{width:72px;height:72px;background:var(--yellow);border:2px solid var(--paper);overflow:hidden}
+  .back-brand .logo-plate img{width:100%;height:100%;object-fit:cover;object-position:top;mix-blend-mode:multiply}
+  .back-brand b{font-family:var(--display);font-weight:400;font-size:40px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+
+  .socials{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .socials a{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(238,235,227,.5);padding:6px 10px 5px}
+
+  .subscribe{display:flex;margin-top:16px;border:2px solid var(--paper)}
+  .subscribe input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--paper);padding:12px 14px;font:inherit;font-size:14px}
+  .subscribe input::placeholder{color:rgba(238,235,227,.55)}
+  .subscribe button{border:0;background:var(--yellow);color:var(--ink);font-family:var(--body);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:0 16px;cursor:pointer}
+
+  .colophon{
+    display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;
+    padding:26px 0 30px;
+    font-size:12.5px;color:rgba(238,235,227,.65);
+  }
+  .colophon .colophon-note{font-family:var(--quote);font-style:italic;font-size:14px;max-width:620px}
+  .colophon .inks{display:flex;gap:8px;align-items:center;margin-top:10px;font-family:var(--body);font-style:normal;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .colophon .swatch{display:inline-block;width:18px;height:18px;border:1px solid var(--paper)}
+  .colophon .legal{text-align:right;line-height:1.8}
+
+  .back-wordmark{
+    font-family:var(--display);text-transform:uppercase;text-align:center;
+    font-size:clamp(90px,22vw,320px);line-height:.78;letter-spacing:.02em;
+    color:var(--purple);
+    text-shadow:6px 5px 0 var(--yellow);
+    padding-top:10px;margin-bottom:-.06em;overflow:hidden;
+  }
+
+  /* =========================================================
+     RESPONSIVE — TABLET (~1024px)
+     ========================================================= */
+  @media (max-width:1024px){
+    .masthead-title{grid-template-columns:1fr 1fr}
+    .masthead-title .wordmark-wrap{grid-column:1 / -1;order:-1}
+    .dateline{grid-template-columns:repeat(2,auto)}
+    .main-nav li:last-child{margin-left:0}
+
+    .front-grid,.feature-grid,.interview-grid,.visit-grid,.back-cta{grid-template-columns:1fr}
+    .front-lead{padding-right:0;border-right:0;padding-bottom:36px;border-bottom:1px solid var(--rule);margin-bottom:36px}
+    .front-side{padding-left:0}
+    .columns-3{column-count:2}
+
+    .feature-head,.classifieds-intro,.letters-head{grid-template-columns:1fr;gap:20px}
+    .feature-body{padding-right:0;border-right:0}
+    .feature-side{padding-left:0}
+
+    .classified-grid{grid-template-columns:repeat(2,1fr)}
+    .ad-timetable{grid-row:auto}
+
+    .letter-cols{column-count:2}
+
+    .interview-intro{padding-right:0;border-right:0;padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--rule)}
+    .qa-list{padding-left:0}
+
+    .back-columns{grid-template-columns:1fr 1fr}
+    .back-col:nth-child(3){padding-left:0;border-left:0}
+    .back-col:nth-child(-n+2){border-bottom:1px solid rgba(238,235,227,.3)}
+    .back-col:nth-child(2){padding-right:0}
+  }
+
+  /* =========================================================
+     RESPONSIVE — MOBILE (~640px)
+     ========================================================= */
+  @media (max-width:640px){
+    :root{--gutter:18px}
+    .masthead-top{flex-direction:column;gap:4px}
+    .masthead-title{grid-template-columns:1fr;gap:20px}
+    .ear::before{inset:-4px 4px 4px -4px}
+    .dateline{grid-template-columns:1fr;gap:4px;text-align:center}
+    .main-nav ul{justify-content:center}
+    .main-nav li{border-right:0}
+    .main-nav a,.main-nav li:first-child a{padding:8px 10px}
+
+    .section-flag{flex-direction:column;gap:6px}
+    .columns-3,.columns-2,.letter-cols,.qa-list{column-count:1}
+    .columns-3{text-align:left}
+    .front-photo .duotone{height:300px}
+    .feature-photo .duotone{height:260px}
+
+    .classified-grid{grid-template-columns:1fr}
+    .ad-timetable{grid-column:auto;padding:22px 18px}
+    .timetable th{font-size:20px}
+    .timetable td{font-size:14.5px}
+
+    .numbers li{grid-template-columns:90px 1fr}
+    .numbers b{font-size:36px}
+
+    .map-box,.map-box iframe{min-height:380px}
+    .map-box::before{inset:6px -8px -8px 6px}
+    .info-list li{grid-template-columns:1fr;gap:2px}
+
+    .back-columns{grid-template-columns:1fr}
+    .back-col,.back-col:nth-child(3){padding:28px 0;border-left:0;border-bottom:1px solid rgba(238,235,227,.3)}
+    .colophon{grid-template-columns:1fr}
+    .colophon .legal{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     MASTHEAD / HEADER
+     ========================================================= -->
+<header class="masthead">
+  <div class="page">
+    <div class="masthead-top">
+      <span>Indian heritage · Dutch home</span>
+      <span>Printed in two inks · Purple &amp; Fluorescent Yellow</span>
+      <span>Forecast: tandoor at 480°C</span>
+    </div>
+
+    <div class="masthead-title">
+      <div class="ear ear-logo">
+        <img src="images/logo.png" alt="Samrat emblem portrait" />
+        <span>Indian Restaurant · NL</span>
+      </div>
+      <div class="wordmark-wrap">
+        <div class="wordmark">Samrat</div>
+        <p class="wordmark-sub">The Gazette of a royal Indian table in the Netherlands</p>
+      </div>
+      <div class="ear ear-rating">
+        <b>4.8 ★</b>
+        <small>612 Google reviews</small>
+        Loved by 600+ guests
+      </div>
+    </div>
+
+    <div class="dateline">
+      <span>Vol. XVII · No. 50</span>
+      <span>Amsterdam Edition</span>
+      <span>Friday, 11 December 2026</span>
+      <span class="price">Price €0,00</span>
+    </div>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#" class="current">Front Page</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Order Online</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#reviews">Letters</a></li>
+        <li><a href="#faq">Q&amp;A</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#visit">Find Us</a></li>
+        <li><a href="#" class="lang">EN / NL</a></li>
+        <li><a href="#" class="nav-cta">Reserve a table</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- =========================================================
+     HERO — FRONT PAGE
+     ========================================================= -->
+<section class="front" aria-labelledby="front-title">
+  <div class="page">
+    <div class="front-grid">
+      <article class="front-lead">
+        <span class="kicker purple">Front page · Dinner tonight</span>
+        <h1 id="front-title" class="misreg">A royal Indian table <span class="hl">in the Netherlands</span></h1>
+        <p class="deck">Slow-cooked curries, smoky clay-oven tandoori and recipes passed down three generations — served with warm Dutch hospitality.</p>
+
+        <div class="byline">
+          <span>By Chef Rajesh &amp; family</span>
+          <span>Stationsstraat 12, Amsterdam</span>
+          <span>Serving since 2009</span>
+        </div>
+
+        <div class="columns-3">
+          <p>Every evening at Samrat begins long before the first guest arrives. Whole spices are hand-roasted each morning, the charcoal in the clay tandoor is coaxed up to 480°C, and the dal makhani starts its slow, overnight simmer.</p>
+          <p>The result is a menu rooted in India’s royal kitchens: butter chicken rich enough to remember, lamb biryani sealed and steamed in its own fragrance, paneer tikka charred at the edges and naan that comes out of the oven still blistered.</p>
+          <p>Born from a cherished family culinary lineage, the kitchen has cooked for Amsterdam since 2009 — for slow evening feasts, for anniversaries, for rainy-night takeaway — with one simple philosophy: unhurried craft, honest ingredients, and hospitality that feels like coming home.</p>
+          <p>Guests seem to agree. Rated 4.8 on Google across 612 reviews, the dining room has quietly become Amsterdam’s cosy Indian kitchen. Walk-ins are welcome; on Friday and Saturday evenings, readers are advised to book ahead.</p>
+        </div>
+
+        <div class="front-actions btn-row">
+          <a href="#" class="btn">Reserve a table</a>
+          <a href="#" class="btn yellow">Order online</a>
+          <a href="#" class="btn ghost">View menu</a>
+        </div>
+      </article>
+
+      <aside class="front-side">
+        <figure class="front-photo">
+          <div class="duotone">
+            <img src="images/hero-dish.jpg" alt="A signature Samrat curry, freshly plated" />
+          </div>
+          <figcaption><b>Fig. 1</b>Fresh from the pass: a signature curry, finished with hand-roasted whole spices. Photographed in the Samrat kitchen.</figcaption>
+        </figure>
+
+        <div class="tonight-box">
+          <span class="kicker yellow">Open tonight</span>
+          <h3>Today 17:00 – 22:45</h3>
+          <p>Friday service runs until 22:45. Last kitchen orders at 22:00. Takeaway &amp; delivery daily from 16:30 via our site.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ticker" aria-label="On the menu">
+      <span class="label">On the menu</span>
+      <span>Butter Chicken</span><i>■</i>
+      <span>Lamb Biryani</span><i>■</i>
+      <span>Paneer Tikka</span><i>■</i>
+      <span>Garlic Naan</span><i>■</i>
+      <span>Dal Makhani</span><i>■</i>
+      <span>Tandoori Prawns</span><i>■</i>
+      <span>Mango Lassi</span><i>■</i>
+      <span>Rogan Josh</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ABOUT — FEATURE ARTICLE
+     ========================================================= -->
+<section class="feature" id="about" aria-labelledby="about-title">
+  <div class="page">
+    <div class="section-flag">
+      <span class="flag-title">The Feature</span>
+      <span class="flag-meta">Our story · Page 2</span>
+    </div>
+
+    <div class="feature-head">
+      <h2 id="about-title">Where Indian royal kitchens meet <em>Dutch warmth</em></h2>
+      <p class="deck">Three generations of family recipes — guarded, refined and still cooked by hand every single day.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-body">
+        <figure class="feature-photo">
+          <div class="duotone on-paper">
+            <img src="images/curry-table.jpg" alt="A table set with copper-pot curries, rice and naan" />
+          </div>
+          <figcaption><b>Fig. 2</b>The family table: curries, basmati and fresh naan served to share.</figcaption>
+        </figure>
+
+        <div class="columns-2">
+          <p class="dropcap">Born from a cherished family culinary lineage, <strong>Samrat</strong> brings the timeless aromas of India’s royal kitchens to a warm, welcoming table in the heart of the Netherlands. Every dish begins with whole spices hand-roasted each morning.</p>
+          <p>More than twenty-five of them, in fact — cardamom, clove, cumin, fenugreek and the rest — ground fresh rather than poured from a jar. The charcoal-fired clay tandoor runs at 480°C, hot enough to blister naan in seconds and char paneer tikka just so.</p>
+          <blockquote class="pullquote">“Unhurried craft, honest ingredients, and hospitality that feels like coming home.”
+            <cite>— Chef Rajesh &amp; family</cite>
+          </blockquote>
+          <p>Whether you’re gathering for a slow evening feast or sharing fragrant biryanis with friends, our philosophy stays simple: unhurried craft, honest ingredients, and hospitality that feels like coming home.</p>
+          <p>Since 2009 the recipes have stayed in the family, passed from one generation’s hands to the next — and served, every evening, with warm Dutch hospitality.</p>
+        </div>
+
+        <div class="btn-row" style="margin-top:22px">
+          <a href="#" class="btn">Discover our kitchen</a>
+          <a href="#" class="btn ghost">Explore the menu</a>
+        </div>
+      </article>
+
+      <aside class="feature-side">
+        <div class="numbers">
+          <h3>By the numbers</h3>
+          <ul>
+            <li><b>25+</b><div><span>Whole spices</span><small>Roasted fresh daily</small></div></li>
+            <li><b>480°C</b><div><span>Clay tandoor</span><small>Charcoal-fired oven</small></div></li>
+            <li><b>2009</b><div><span>Since 2009</span><small>15 years in the Netherlands</small></div></li>
+            <li><b>3 Gen</b><div><span>Family recipes</span><small>Still cooked by hand every day</small></div></li>
+          </ul>
+        </div>
+
+        <div class="side-note halftone-yellow">
+          <p><b>Private dining</b>Our private dining room seats up to 40 guests — perfect for birthdays, weddings or corporate dinners, with custom set menus.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     OPENING HOURS — CLASSIFIEDS
+     ========================================================= -->
+<section class="classifieds" id="hours" aria-labelledby="hours-title">
+  <div class="page">
+    <div class="section-flag">
+      <span class="flag-title">Classifieds</span>
+      <span class="flag-meta">Opening hours · Page 3</span>
+    </div>
+
+    <div class="classifieds-intro">
+      <h2 id="hours-title">The tandoor is warm, the table is set.</h2>
+      <p>Join us for a relaxed lunch on weekends or a long, candle-lit dinner any evening of the week — except Mondays, when the spices rest.</p>
+    </div>
+
+    <div class="classified-grid">
+      <article class="ad ad-timetable">
+        <span class="ad-tag">Notice · This week at Samrat</span>
+        <h3>Opening Hours</h3>
+        <p class="ad-sub">Lunch on weekends, dinner Tuesday through Sunday.</p>
+        <table class="timetable">
+          <tbody>
+            <tr class="closed"><th scope="row">Monday</th><td>Closed — the spices rest</td></tr>
+            <tr><th scope="row">Tuesday</th><td>17:00 – 22:15</td></tr>
+            <tr><th scope="row">Wednesday</th><td>17:00 – 22:15</td></tr>
+            <tr><th scope="row">Thursday</th><td>17:00 – 22:15</td></tr>
+            <tr class="today"><th scope="row">Friday <span class="today-flag">Today</span></th><td>17:00 – 22:45</td></tr>
+            <tr><th scope="row">Saturday</th><td>12:00 – 15:00 · 17:00 – 22:45<small>Lunch &amp; dinner</small></td></tr>
+            <tr><th scope="row">Sunday</th><td>12:00 – 15:00 · 17:00 – 22:00<small>Lunch &amp; dinner</small></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="ad ad-open">
+        <span class="ad-tag">Open now</span>
+        <h3>Until 22:45 tonight</h3>
+        <p>Last kitchen orders at 22:00. Walk-ins welcome while tables last.</p>
+      </article>
+
+      <article class="ad ad-halftone">
+        <div class="ht halftone-purple" aria-hidden="true"></div>
+        <span class="ad-tag">Takeaway &amp; delivery</span>
+        <h3>Daily from 16:30</h3>
+        <p>Order directly via our site for the best prices. Delivery within a 6 km radius.</p>
+      </article>
+
+      <article class="ad">
+        <span class="ad-tag">Holidays</span>
+        <h3>Open on Christmas &amp; King’s Day</h3>
+        <p>Festive menus served — booking strongly advised.</p>
+      </article>
+
+      <article class="ad">
+        <span class="ad-tag">Reservations</span>
+        <h3>Book for the weekend</h3>
+        <p>Recommended for Friday and Saturday evenings. Book online in under a minute or call +31 20 123 4567.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     GOOGLE REVIEWS — LETTERS TO THE EDITOR
+     ========================================================= -->
+<section class="letters" id="reviews" aria-labelledby="reviews-title">
+  <div class="page">
+    <div class="section-flag">
+      <span class="flag-title">Letters to the Editor</span>
+      <span class="flag-meta">Guest stories from Google · Page 4</span>
+    </div>
+
+    <div class="letters-head">
+      <h2 id="reviews-title">Kind words from <em>our tables</em></h2>
+      <div class="score-strip">
+        <div class="big">4.8<span>/5</span></div>
+        <div>
+          <strong>Google Reviews</strong>
+          <span class="stars">★★★★★</span>
+          <p>Based on 612 verified reviews · 86% five-star</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-cols">
+      <article class="letter star-letter">
+        <div class="letter-meta"><span>Star letter</span><span class="stars">★★★★★</span></div>
+        <h3>Blistered naan, beautiful room</h3>
+        <p class="salutation">Dear Samrat,</p>
+        <blockquote>“The best butter chicken we’ve had outside of India. Warm staff, beautiful room and the naan comes out of the tandoor still blistered.”</blockquote>
+        <p class="signed"><b>Marloes de Vries</b><small>Local Guide · 84 reviews · 2 weeks ago</small></p>
+      </article>
+
+      <article class="letter">
+        <div class="letter-meta"><span>1 month ago</span><span class="stars">★★★★★</span></div>
+        <h3>An anniversary to remember</h3>
+        <p class="salutation">Dear Samrat,</p>
+        <blockquote>“Celebrated our anniversary here. They surprised us with mango kulfi and a candle — such a thoughtful touch.”</blockquote>
+        <p class="signed"><b>Arjun Kapoor</b><small>12 reviews</small></p>
+      </article>
+
+      <article class="letter">
+        <div class="letter-meta"><span>3 weeks ago</span><span class="stars">★★★★★</span></div>
+        <h3>Spice level, perfectly judged</h3>
+        <p class="salutation">Dear Samrat,</p>
+        <blockquote>“Great vegan options and they adjusted the spice level perfectly for our kids. The lamb biryani is a must.”</blockquote>
+        <p class="signed"><b>Sophie Jansen</b><small>Local Guide · 210 reviews</small></p>
+      </article>
+
+      <article class="letter">
+        <div class="letter-meta"><span>2 months ago</span><span class="stars">★★★★★</span></div>
+        <h3>Our new Friday ritual</h3>
+        <p class="salutation">Dear Samrat,</p>
+        <blockquote>“Ordered takeaway on a rainy evening — arrived hot, beautifully packed and full of flavour. Our new Friday ritual.”</blockquote>
+        <p class="signed"><b>Thomas Bakker</b><small>36 reviews</small></p>
+      </article>
+
+      <article class="letter">
+        <div class="letter-meta"><span>1 month ago</span><span class="stars">★★★★☆</span></div>
+        <h3>Smoky, charred, book ahead</h3>
+        <p class="salutation">Dear Samrat,</p>
+        <blockquote>“Cosy interior with lovely details. Paneer tikka was smoky and perfectly charred. Book ahead on weekends!”</blockquote>
+        <p class="signed"><b>Lena Müller</b><small>Local Guide · 57 reviews</small></p>
+      </article>
+    </div>
+
+    <div class="letters-foot">
+      <p>Letters are reproduced from Google Reviews and lightly headlined by the editors.</p>
+      <div class="btn-row">
+        <a href="#" class="btn ghost">See all reviews on Google</a>
+        <a href="#" class="btn">Write a review</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FAQ — THE INTERVIEW
+     ========================================================= -->
+<section class="interview" id="faq" aria-labelledby="faq-title">
+  <div class="page">
+    <div class="section-flag">
+      <span class="flag-title">The Interview</span>
+      <span class="flag-meta">Frequently asked · Page 5</span>
+    </div>
+
+    <div class="interview-grid">
+      <div class="interview-intro">
+        <span class="kicker">Q&amp;A</span>
+        <h2 id="faq-title">Good questions, honest answers</h2>
+        <p class="deck">Everything you might want to know before your visit — from spice levels to private dining.</p>
+
+        <aside class="ask-box">
+          <div class="ht halftone-purple" aria-hidden="true"></div>
+          <div class="ask-box-body">
+            <h3>Still curious?</h3>
+            <p>Our team is happy to help with reservations, allergies or group bookings.</p>
+            <a href="#" class="btn">Call +31 20 123 4567</a>
+            <a href="#" class="btn ghost">Email hello@samrat.nl</a>
+          </div>
+        </aside>
+      </div>
+
+      <dl class="qa-list">
+        <div class="qa">
+          <dt><span class="q-mark">Q.</span>Do I need to reserve a table?</dt>
+          <dd><span class="a-mark">A</span><span>Walk-ins are always welcome, but we recommend reserving for Friday and Saturday evenings. You can book online in under a minute or give us a call.</span></dd>
+        </div>
+        <div class="qa">
+          <dt><span class="q-mark">Q.</span>Do you offer vegetarian, vegan &amp; gluten-free dishes?</dt>
+          <dd><span class="a-mark">A</span><span>Absolutely. Nearly half our menu is vegetarian, with clearly marked vegan and gluten-free options. Just let us know about any allergies.</span></dd>
+        </div>
+        <div class="qa">
+          <dt><span class="q-mark">Q.</span>Can I choose how spicy my food is?</dt>
+          <dd><span class="a-mark">A</span><span>Yes — every curry can be prepared mild, medium, hot or “Samrat hot”. Our team is happy to recommend dishes for every palate.</span></dd>
+        </div>
+        <div class="qa">
+          <dt><span class="q-mark">Q.</span>Do you deliver or offer takeaway?</dt>
+          <dd><span class="a-mark">A</span><span>We offer takeaway daily from 16:30 and delivery within a 6 km radius. Order directly through our website for the best prices.</span></dd>
+        </div>
+        <div class="qa">
+          <dt><span class="q-mark">Q.</span>Can you host private events or large groups?</dt>
+          <dd><span class="a-mark">A</span><span>Our private dining room seats up to 40 guests — perfect for birthdays, weddings or corporate dinners, with custom set menus.</span></dd>
+        </div>
+        <div class="qa">
+          <dt><span class="q-mark">Q.</span>Is there parking nearby?</dt>
+          <dd><span class="a-mark">A</span><span>Paid street parking is available directly outside, and a public garage is a 3-minute walk away. We’re also well connected by tram.</span></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISIT — WHERE TO FIND US
+     ========================================================= -->
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <div class="page">
+    <div class="section-flag">
+      <span class="flag-title">Where to Find Us</span>
+      <span class="flag-meta">Visit Samrat · Page 6</span>
+    </div>
+
+    <div class="visit-grid">
+      <div class="map-box">
+        <span class="map-label">Map · Amsterdam</span>
+        <iframe
+          title="Samrat on Google Maps"
+          src="https://maps.google.com/maps?q=Samrat%20Indian%20Restaurant%20Netherlands&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+
+      <article class="visit-info">
+        <span class="kicker purple">Visit Samrat</span>
+        <h2 id="visit-title">Come hungry, leave happy</h2>
+        <p class="deck">A little piece of India, around the corner.</p>
+
+        <ul class="info-list">
+          <li><small>Address</small><b>Stationsstraat 12, 1012 AB Amsterdam</b></li>
+          <li><small>Phone</small><b>+31 20 123 4567</b></li>
+          <li><small>Email</small><b>hello@samrat.nl</b></li>
+          <li><small>Tonight</small><b>Open 17:00 – 22:45</b></li>
+        </ul>
+
+        <div class="transit">
+          <span>Tram 2 · 12</span>
+          <span>Bike parking</span>
+          <span>Accessible</span>
+        </div>
+
+        <div class="btn-row">
+          <a href="#" class="btn">Get directions</a>
+          <a href="#" class="btn yellow">Reserve a table</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER — BACK PAGE
+     ========================================================= -->
+<footer class="back-page">
+  <div class="page">
+    <div class="section-flag">
+      <span class="flag-title">The Back Page</span>
+      <span class="flag-meta">Classifieds &amp; colophon · Page 8</span>
+    </div>
+
+    <div class="back-cta">
+      <h2>Your table is <span>waiting.</span></h2>
+      <div>
+        <p>Reserve in seconds — or order a feast to enjoy at home.</p>
+        <div class="btn-row">
+          <a href="#" class="btn yellow">Reserve a table</a>
+          <a href="#" class="btn ghost">Order online</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="back-columns">
+      <div class="back-col">
+        <div class="back-brand">
+          <span class="logo-plate"><img src="images/logo.png" alt="" /></span>
+          <b>Samrat</b>
+        </div>
+        <p>Royal Indian flavours, cooked with love and served with Dutch warmth since 2009.</p>
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">TripAdvisor</a>
+        </div>
+      </div>
+
+      <div class="back-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Menu</a></li>
+          <li><a href="#">Order online</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Private dining</a></li>
+        </ul>
+      </div>
+
+      <div class="back-col">
+        <h4>Hours</h4>
+        <ul>
+          <li>Mon — Closed</li>
+          <li>Tue–Thu · 17:00–22:15</li>
+          <li>Fri · 17:00–22:45</li>
+          <li>Sat · 12–15 / 17–22:45</li>
+          <li>Sun · 12–15 / 17–22:00</li>
+        </ul>
+      </div>
+
+      <div class="back-col">
+        <h4>Stay in the loop</h4>
+        <p>Seasonal menus, festival specials and the occasional secret recipe.</p>
+        <form class="subscribe" action="#">
+          <input type="email" placeholder="Your email address" aria-label="Email address" />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p style="margin-top:16px">Stationsstraat 12, 1012 AB Amsterdam<br />+31 20 123 4567 · hello@samrat.nl</p>
+      </div>
+    </div>
+
+    <div class="colophon">
+      <div class="colophon-note">
+        Colophon — The Samrat Gazette is set in Anton, Work Sans and Libre Caslon Text, and imagined in two riso inks on grey newsprint. Distributed free with every naan.
+        <div class="inks">
+          <span class="swatch" style="background:var(--purple)"></span> Purple
+          <span class="swatch" style="background:var(--yellow)"></span> Fluo Yellow
+          <span class="swatch" style="background:var(--paper)"></span> Newsprint
+        </div>
+      </div>
+      <div class="legal">
+        © 2026 Samrat Indian Restaurant · KvK 12345678<br />
+        <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Allergen info</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="back-wordmark" aria-hidden="true">Samrat</div>
+</footer>
+
+</body>
+</html>
