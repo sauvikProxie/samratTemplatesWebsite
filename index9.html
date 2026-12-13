@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Samrat · सम्राट — A Royal Indian Kitchen in Amsterdam</title>
+<meta name="description" content="Samrat, a royal Indian kitchen on Stationsstraat, Amsterdam. Charcoal tandoor, hand-roasted spices, family recipes since 2009." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&family=Kalam:wght@400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#FFF3E2;
+    --paper:#FBE4C8;
+    --rani:#D6336C;
+    --pink:#F28FAD;
+    --saffron:#F29F05;
+    --marigold:#FFC23D;
+    --teal:#0F8B8D;
+    --indigo:#1E1B4B;
+    --indigo-2:#2A2766;
+    --maroon:#7A1F3D;
+    --gold:#E0B04F;
+    --ink:#2A1420;
+    --leaf:#2F8F46;
+
+    --display:"Rozha One", serif;
+    --body:"Hind", system-ui, sans-serif;
+    --hand:"Kalam", cursive;
+    --pad:clamp(18px, 4.5vw, 72px);
+    --ease:cubic-bezier(.2,.8,.2,1);
+
+    /* Mughal pointed arch (scales to any box) */
+    --arch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150V56C0 31 22 17 40 9C45 7 48 4 50 0C52 4 55 7 60 9C78 17 100 31 100 56V150Z'/%3E%3C/svg%3E");
+    /* Jaali lattice of interlocking circles */
+    --jaali:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%23E0B04F' stroke-width='1.2' opacity='.5'%3E%3Ccircle cx='24' cy='24' r='24'/%3E%3Ccircle cx='0' cy='0' r='24'/%3E%3Ccircle cx='48' cy='0' r='24'/%3E%3Ccircle cx='0' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3C/svg%3E");
+    /* Block-print flower (Sanganeri style) */
+    --block:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='%23D6336C' opacity='.13'%3E%3Cellipse cx='18' cy='10' rx='3.2' ry='7'/%3E%3Cellipse cx='18' cy='26' rx='3.2' ry='7'/%3E%3Cellipse cx='10' cy='18' rx='7' ry='3.2'/%3E%3Cellipse cx='26' cy='18' rx='7' ry='3.2'/%3E%3C/g%3E%3Ccircle cx='18' cy='18' r='3' fill='%23F29F05' opacity='.35'/%3E%3Cg fill='%230F8B8D' opacity='.16'%3E%3Cpath d='M54 44c4 4 4 10 0 14c-4-4-4-10 0-14z'/%3E%3Cpath d='M54 58c-6-1-10-5-11-10c6 1 10 5 11 10z'/%3E%3Cpath d='M54 58c6-1 10-5 11-10c-6 1-10 5-11 10z'/%3E%3C/g%3E%3Ccircle cx='54' cy='18' r='1.6' fill='%237A1F3D' opacity='.25'/%3E%3Ccircle cx='18' cy='54' r='1.6' fill='%237A1F3D' opacity='.25'/%3E%3C/svg%3E");
+    /* Temple sari border */
+    --border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Crect width='48' height='28' fill='%237A1F3D'/%3E%3Crect y='0' width='48' height='4' fill='%23E0B04F'/%3E%3Crect y='24' width='48' height='4' fill='%23E0B04F'/%3E%3Cpath d='M0 24L12 8L24 24Z' fill='%23D6336C'/%3E%3Cpath d='M24 24L36 8L48 24Z' fill='%23F29F05'/%3E%3Ccircle cx='12' cy='18' r='2' fill='%23FFF3E2'/%3E%3Ccircle cx='36' cy='18' r='2' fill='%237A1F3D'/%3E%3Ccircle cx='24' cy='9' r='1.6' fill='%23FFC23D'/%3E%3Ccircle cx='0' cy='9' r='1.6' fill='%23FFC23D'/%3E%3Ccircle cx='48' cy='9' r='1.6' fill='%23FFC23D'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory) var(--block);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button, input, select{font:inherit;color:inherit}
+  ::selection{background:var(--rani);color:var(--ivory)}
+
+  .container{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+  .display{font-family:var(--display);font-weight:400;line-height:1.02}
+  .deva{font-family:var(--display)}
+  .sari{height:28px;background:var(--border) repeat-x;background-size:auto 100%}
+  .sari.thin{height:18px}
+  .lotus{display:inline-block;width:26px;height:18px;flex-shrink:0}
+  .kicker{display:inline-flex;align-items:center;gap:12px;font-family:var(--hand);font-size:22px;color:var(--rani);line-height:1}
+  .arch{-webkit-mask:var(--arch) center/100% 100% no-repeat;mask:var(--arch) center/100% 100% no-repeat}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;background:var(--rani);color:var(--ivory);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px 999px 6px 6px;box-shadow:0 5px 0 var(--maroon);transition:transform .2s, box-shadow .2s, background .2s}
+  .btn:hover{transform:translateY(3px);box-shadow:0 2px 0 var(--maroon)}
+  .btn.saffron{background:var(--saffron);color:var(--ink);box-shadow:0 5px 0 #A86C00}
+  .btn.saffron:hover{box-shadow:0 2px 0 #A86C00}
+  .btn.ghost{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 2px var(--gold)}
+  .btn.ghost:hover{background:var(--gold);color:var(--indigo);transform:none}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease), transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:var(--indigo);color:var(--ivory)}
+  .nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;gap:20px}
+  .nav ul{list-style:none;display:flex;gap:28px;font-weight:500;font-size:15px}
+  .nav ul.r{justify-content:flex-end;align-items:center}
+  .nav ul a{position:relative;transition:color .25s}
+  .nav ul a:hover{color:var(--marigold)}
+  .nav ul a:not(.btn)::after{content:"";position:absolute;left:50%;bottom:-8px;width:6px;height:6px;background:var(--rani);transform:translateX(-50%) rotate(45deg) scale(0);transition:transform .3s var(--ease)}
+  .nav ul a:not(.btn):hover::after{transform:translateX(-50%) rotate(45deg) scale(1)}
+  .nav .btn{padding:11px 20px;font-size:13px;box-shadow:0 4px 0 var(--maroon)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-arch{width:44px;height:58px;background:var(--rani);padding:3px;position:relative}
+  .brand-arch img{width:100%;height:100%;object-fit:cover;object-position:top;background:var(--ivory)}
+  .brand-txt{line-height:1}
+  .brand-txt b{display:block;font-family:var(--display);font-weight:400;font-size:28px;color:var(--ivory)}
+  .brand-txt span{font-family:var(--display);font-size:15px;color:var(--marigold)}
+  .burger{display:none;justify-self:end;background:var(--rani);border:0;color:var(--ivory);padding:10px 14px;border-radius:999px 999px 4px 4px;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  .drawer{display:none;background:var(--indigo) var(--jaali);padding:12px var(--pad) 28px}
+  .drawer a{display:block;font-family:var(--display);font-size:34px;padding:8px 0;border-bottom:1px solid rgba(224,176,79,.25)}
+  .nav.open .drawer{display:block}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;background:var(--indigo) var(--jaali);color:var(--ivory);overflow:hidden;padding-block:clamp(48px, 6vw, 90px) clamp(70px, 8vw, 120px)}
+  .mandala{position:absolute;width:min(1100px, 120vw);aspect-ratio:1;left:58%;top:50%;translate:-50% -50%;opacity:.22;animation:spin 140s linear infinite;pointer-events:none}
+  @keyframes spin{to{rotate:360deg}}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px, 5vw, 80px);align-items:center}
+  .status-tag{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 10px;background:rgba(255,243,226,.08);border:1px solid rgba(224,176,79,.5);border-radius:999px;font-size:14px}
+  .status-tag i{width:10px;height:10px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 3px rgba(47,143,70,.3)}
+  .status-tag i.closed{background:var(--rani);box-shadow:0 0 0 3px rgba(214,51,108,.3)}
+  .hero .deva-big{display:block;font-family:var(--display);font-size:clamp(34px, 3.6vw, 56px);color:var(--marigold);margin-top:28px;line-height:1.2}
+  .hero h1{font-size:clamp(84px, 11vw, 188px);color:var(--pink);line-height:.88;margin-top:4px;text-shadow:5px 5px 0 var(--maroon)}
+  .hero h1 em{font-style:normal;color:var(--ivory);font-size:.36em;display:block;text-shadow:none;margin-top:14px;line-height:1.1}
+  .hero p.lead{max-width:470px;margin-top:22px;color:rgba(255,243,226,.82);font-size:18px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px}
+  .windows{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:clamp(10px, 1.4vw, 20px);align-items:end}
+  .win{position:relative;padding:7px;background:var(--rani)}
+  .win::before{content:"";position:absolute;inset:7px;background:var(--marigold);-webkit-mask:var(--arch) center/100% 100% no-repeat;mask:var(--arch) center/100% 100% no-repeat}
+  .win > div{position:relative;margin:5px;overflow:hidden}
+  .win img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .win:hover img{transform:scale(1.08)}
+  .win.w1{aspect-ratio:2/3.4;background:var(--teal);animation:float 7s ease-in-out infinite}
+  .win.w2{aspect-ratio:2/3.3;background:var(--rani)}
+  .win.w3{aspect-ratio:2/3.4;background:var(--saffron);animation:float 7s ease-in-out -3.5s infinite}
+  .win > div{height:calc(100% - 10px)}
+  @keyframes float{50%{translate:0 -14px}}
+  .win-cap{text-align:center;font-family:var(--hand);font-size:18px;color:var(--marigold);margin-top:10px}
+
+  /* ===== RIBBON MARQUEE ===== */
+  .ribbon{background:var(--saffron);color:var(--ink);overflow:hidden;border-block:3px solid var(--maroon);padding-block:14px}
+  .ribbon-track{display:flex;width:max-content;animation:slide 40s linear infinite}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .ribbon span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--display);font-size:clamp(24px, 2.4vw, 34px);white-space:nowrap}
+  .ribbon .lotus{color:var(--rani)}
+
+  /* ===== STORY ===== */
+  .story{padding-block:clamp(90px, 10vw, 150px)}
+  .story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px, 7vw, 110px);align-items:center}
+  .story-frame{position:relative;max-width:520px}
+  .story-frame .back{position:absolute;inset:-18px 18px 18px -18px;background:var(--teal) var(--jaali)}
+  .story-frame .outer{position:relative;background:var(--maroon);padding:10px;aspect-ratio:3/4}
+  .story-frame .outer > div{width:100%;height:100%;overflow:hidden}
+  .story-frame img{width:100%;height:100%;object-fit:cover}
+  .story-frame .seal{position:absolute;right:-26px;bottom:40px;width:120px;height:120px;border-radius:50%;background:var(--saffron);color:var(--maroon);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:17px;line-height:1.1;box-shadow:0 0 0 6px var(--ivory), 0 0 0 8px var(--saffron);rotate:-10deg}
+  .story-frame .seal b{display:block;font-weight:400;font-size:34px}
+  .story h2{font-size:clamp(44px, 5.2vw, 82px);color:var(--maroon);margin:16px 0 26px}
+  .story h2 span{color:var(--rani)}
+  .story p{max-width:560px;margin-bottom:18px}
+  .story p.first::first-letter{float:left;font-family:var(--display);font-size:78px;line-height:.8;padding:12px 14px 4px;margin:6px 14px 0 0;background:var(--rani);color:var(--ivory);border-radius:40px 40px 4px 4px}
+  .pillars{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;margin-top:36px}
+  .pillar{padding:18px 18px 20px;background:var(--ivory);border:2px solid var(--maroon);border-radius:60px 60px 6px 6px;text-align:center}
+  .pillar b{display:block;font-family:var(--display);font-weight:400;font-size:34px;color:var(--rani);line-height:1.1}
+  .pillar span{font-size:14px;line-height:1.35;display:block}
+  .pillar:nth-child(2) b{color:var(--teal)}
+  .pillar:nth-child(3) b{color:var(--saffron)}
+
+  /* ===== MENU ===== */
+  .menu{background:var(--rani) var(--jaali);color:var(--ivory);padding-block:clamp(90px, 10vw, 140px)}
+  .sec-head{text-align:center;max-width:760px;margin:0 auto clamp(44px, 5vw, 70px)}
+  .sec-head h2{font-size:clamp(46px, 5.6vw, 88px);margin-top:12px}
+  .sec-head p{margin-top:14px;opacity:.88}
+  .menu .kicker{color:var(--marigold)}
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:36px}
+  .tab{position:relative;padding:12px 24px 14px;border:0;cursor:pointer;background:var(--maroon);color:var(--ivory);font-weight:600;font-size:15px;border-radius:999px 999px 6px 6px;transition:background .25s, color .25s, transform .25s}
+  .tab::after{content:"";position:absolute;left:50%;bottom:-10px;width:2px;height:10px;background:var(--marigold);transform:translateX(-50%);opacity:0;transition:opacity .25s}
+  .tab::before{content:"";position:absolute;left:50%;bottom:-17px;width:9px;height:9px;border-radius:50%;background:var(--marigold);transform:translateX(-50%);opacity:0;transition:opacity .25s}
+  .tab:hover{transform:translateY(-2px)}
+  .tab.on{background:var(--marigold);color:var(--ink)}
+  .tab.on::after, .tab.on::before{opacity:1}
+  .board{position:relative;background:var(--ivory) var(--block);color:var(--ink);padding:clamp(28px, 4vw, 60px);border-radius:8px;box-shadow:0 0 0 6px var(--marigold), 0 0 0 10px var(--maroon), 0 0 0 12px var(--marigold)}
+  .board .corner{position:absolute;width:56px;height:56px;color:var(--rani)}
+  .board .c1{left:10px;top:10px}
+  .board .c2{right:10px;top:10px;transform:scaleX(-1)}
+  .board .c3{left:10px;bottom:10px;transform:scaleY(-1)}
+  .board .c4{right:10px;bottom:10px;transform:scale(-1)}
+  .panel{display:none;grid-template-columns:1fr 1fr;gap:6px clamp(30px, 5vw, 80px)}
+  .panel.on{display:grid;animation:fade .6s var(--ease)}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+  .dish{padding-block:18px;border-bottom:1.5px dashed rgba(122,31,61,.3)}
+  .dish-top{display:flex;align-items:baseline;gap:10px}
+  .dish h3{font-family:var(--display);font-weight:400;font-size:clamp(22px, 1.9vw, 27px);color:var(--maroon);line-height:1.15}
+  .dish .fill{flex:1;border-bottom:2px dotted rgba(214,51,108,.45);transform:translateY(-5px);min-width:20px}
+  .dish .price{font-family:var(--display);font-size:22px;color:var(--rani)}
+  .dish p{font-size:15px;color:#5A3A46;margin-top:2px;padding-left:26px}
+  .mark{flex-shrink:0;width:16px;height:16px;border:1.8px solid var(--leaf);display:grid;place-items:center;transform:translateY(1px)}
+  .mark::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+  .mark.nv{border-color:#8B3A1A}
+  .mark.nv::after{border-radius:0;width:0;height:0;background:none;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-bottom:7px solid #8B3A1A}
+  .menu-note{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:40px;font-size:14px}
+  .menu-note span{display:inline-flex;align-items:center;gap:8px}
+  .menu-note .mark{background:var(--ivory)}
+
+  /* ===== JHAROKHA GALLERY ===== */
+  .gallery{padding-block:clamp(90px, 10vw, 140px);overflow:hidden}
+  .gallery .sec-head h2{color:var(--maroon)}
+  .facade{display:grid;grid-template-columns:repeat(5, 1fr);gap:clamp(10px, 1.4vw, 20px);align-items:end}
+  .facade .win{aspect-ratio:2/3.2}
+  .facade .win:nth-child(odd){aspect-ratio:2/3.7}
+  .facade .win:nth-child(1){background:var(--teal)}
+  .facade .win:nth-child(2){background:var(--saffron)}
+  .facade .win:nth-child(3){background:var(--rani)}
+  .facade .win:nth-child(4){background:var(--indigo)}
+  .facade .win:nth-child(5){background:var(--maroon)}
+  .facade figcaption{font-family:var(--hand);font-size:19px;text-align:center;color:var(--maroon);margin-top:12px}
+  .ledge{height:22px;margin-top:22px;background:var(--border) repeat-x;background-size:auto 100%;border-radius:3px}
+
+  /* ===== REVIEWS ===== */
+  .reviews{background:var(--teal) var(--jaali);color:var(--ivory);padding-block:clamp(90px, 10vw, 140px)}
+  .reviews .kicker{color:var(--marigold)}
+  .miniature{position:relative;max-width:980px;margin:0 auto;background:var(--paper) var(--block);color:var(--ink);padding:clamp(40px, 6vw, 80px) clamp(26px, 6vw, 90px);border-radius:200px 200px 10px 10px / 120px 120px 10px 10px;box-shadow:0 0 0 8px var(--saffron), 0 0 0 12px var(--maroon);text-align:center}
+  .q-stage{display:grid;min-height:220px;align-items:center}
+  .q{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .8s var(--ease), transform .8s var(--ease), visibility .8s}
+  .q.on{opacity:1;visibility:visible;transform:none}
+  .q blockquote{font-family:var(--display);font-size:clamp(24px, 2.8vw, 40px);line-height:1.25;color:var(--maroon)}
+  .q cite{display:block;margin-top:20px;font-style:normal;font-family:var(--hand);font-size:22px;color:var(--rani)}
+  .stars{display:flex;justify-content:center;gap:6px;color:var(--saffron);margin-bottom:22px}
+  .stars svg{width:24px;height:24px}
+  .q-ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:30px}
+  .q-ctrl button{width:48px;height:48px;border-radius:50%;border:2px solid var(--maroon);background:var(--ivory);cursor:pointer;font-size:20px;color:var(--maroon);transition:background .2s, color .2s}
+  .q-ctrl button:hover{background:var(--maroon);color:var(--ivory)}
+  .q-dots{display:flex;gap:8px}
+  .q-dots i{width:10px;height:10px;transform:rotate(45deg);background:rgba(122,31,61,.25);transition:background .3s}
+  .q-dots i.on{background:var(--rani)}
+  .score{text-align:center;margin-top:44px;font-size:17px}
+  .score b{font-family:var(--display);font-weight:400;font-size:30px;color:var(--marigold);margin-right:6px}
+
+  /* ===== DARBAR (HOURS + VISIT) ===== */
+  .darbar{padding-block:clamp(90px, 10vw, 140px)}
+  .darbar .sec-head h2{color:var(--maroon)}
+  .darbar-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(18px, 2vw, 30px);align-items:stretch}
+  .scallop{position:relative;padding:44px clamp(24px, 2.6vw, 38px) 34px;border-radius:6px;margin-top:20px}
+  .scallop::before{content:"";position:absolute;left:0;right:0;top:-19px;height:20px;background:radial-gradient(circle at 50% 100%, var(--c) 13px, transparent 14px) 0 0/28px 20px repeat-x}
+  .hours-card{--c:var(--saffron);background:var(--saffron)}
+  .hours-card h3, .info-card h3{font-family:var(--display);font-weight:400;font-size:36px;line-height:1.1;margin-bottom:18px}
+  .hours-card ul{list-style:none}
+  .hours-card li{display:flex;justify-content:space-between;gap:14px;padding-block:9px;border-bottom:1.5px dashed rgba(42,20,32,.3);font-size:16px}
+  .hours-card li span:last-child{text-align:right;font-weight:500}
+  .hours-card li.today{background:var(--ivory);margin-inline:-12px;padding-inline:12px;border-radius:30px 30px 4px 4px;border-bottom-color:transparent;color:var(--rani);font-weight:600}
+  .hours-card .now{margin-top:18px;font-family:var(--hand);font-size:20px}
+  .info-card{--c:var(--indigo);background:var(--indigo) var(--jaali);color:var(--ivory)}
+  .info-card dl{display:grid;gap:16px}
+  .info-card dt{font-family:var(--hand);color:var(--marigold);font-size:18px;line-height:1.2}
+  .info-card dd{font-size:18px;font-weight:500}
+  .info-card dd a:hover{color:var(--pink)}
+  .info-card .btn{margin-top:26px}
+  .map-arch{position:relative;background:var(--rani);padding:8px;min-height:480px}
+  .map-arch > div{position:absolute;inset:8px;overflow:hidden}
+  .map-arch iframe{width:100%;height:100%;border:0;filter:sepia(.35) saturate(1.3) hue-rotate(-12deg)}
+
+  /* ===== FAQ ===== */
+  .faq{padding-bottom:clamp(90px, 10vw, 140px)}
+  .faq .sec-head h2{color:var(--maroon)}
+  .faq-list{max-width:900px;margin:0 auto;display:grid;gap:14px}
+  details{background:var(--ivory);border:2px solid var(--maroon);border-radius:40px 40px 8px 8px;overflow:hidden;transition:background .3s}
+  details[open]{background:#FFE9EF}
+  summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 28px;font-family:var(--display);font-size:clamp(20px, 1.8vw, 24px);color:var(--maroon)}
+  summary::-webkit-details-marker{display:none}
+  summary .lotus{color:var(--rani);transition:transform .4s var(--ease)}
+  details[open] summary .lotus{transform:rotate(180deg)}
+  details p{padding:0 28px 22px 70px;color:#5A3A46}
+
+  /* ===== FOOTER ===== */
+  footer{position:relative;background:var(--maroon) var(--jaali);color:var(--ivory);overflow:hidden}
+  .foot-in{position:relative;padding-block:clamp(70px, 8vw, 110px) 40px;text-align:center}
+  .foot-mandala{position:absolute;width:760px;aspect-ratio:1;left:50%;top:-180px;translate:-50% 0;opacity:.18;animation:spin 160s linear infinite reverse;pointer-events:none}
+  .foot-deva{position:relative;font-family:var(--display);font-size:clamp(90px, 15vw, 230px);line-height:1;color:var(--pink);text-shadow:6px 6px 0 rgba(0,0,0,.25)}
+  .foot-sub{position:relative;font-family:var(--hand);font-size:24px;color:var(--marigold);margin-top:6px}
+  .foot-cols{position:relative;display:grid;grid-template-columns:repeat(3, 1fr);gap:30px;max-width:1000px;margin:56px auto 0;padding-block:36px;border-block:1.5px dashed rgba(224,176,79,.45)}
+  .foot-cols h4{font-family:var(--display);font-weight:400;font-size:24px;color:var(--marigold);margin-bottom:6px}
+  .foot-cols p{opacity:.88;font-size:16px}
+  .foot-cols a:hover{color:var(--pink)}
+  .foot-bottom{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1000px;margin:24px auto 0;font-size:14px;opacity:.75}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1080px){
+    .nav ul{display:none}
+    .nav-in{grid-template-columns:1fr auto}
+    .burger{display:block}
+    .hero-grid, .story-grid{grid-template-columns:1fr}
+    .windows{max-width:640px}
+    .story-frame{margin-inline:auto 30px}
+    .darbar-grid{grid-template-columns:1fr 1fr}
+    .map-arch{grid-column:1 / -1;min-height:400px}
+    .facade{grid-template-columns:repeat(3, 1fr)}
+    .facade figure:nth-child(n+4){display:none}
+  }
+  @media (max-width: 640px){
+    body{font-size:16px}
+    .hero h1{text-shadow:3px 3px 0 var(--maroon)}
+    .panel{grid-template-columns:1fr}
+    .pillars{grid-template-columns:1fr}
+    .darbar-grid{grid-template-columns:1fr}
+    .facade{grid-template-columns:repeat(2, 1fr)}
+    .facade figure:nth-child(3){display:none}
+    .board .corner{width:36px;height:36px}
+    .miniature{border-radius:120px 120px 10px 10px / 70px 70px 10px 10px}
+    .q-stage{min-height:300px}
+    .foot-cols{grid-template-columns:1fr}
+    .foot-bottom{justify-content:center}
+    details p{padding-left:28px}
+    .story-frame .seal{right:-10px;width:100px;height:100px;font-size:15px}
+    .story-frame .seal b{font-size:28px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lotus" viewBox="0 0 26 18"><path fill="currentColor" d="M13 1c3.4 4 3.4 11 0 16c-3.4-5-3.4-12 0-16zM13 17c-5.5-.6-9.8-4.4-11-9.6c5.4.6 9.6 4.4 11 9.6zM13 17c5.5-.6 9.8-4.4 11-9.6c-5.4.6-9.6 4.4-11 9.6z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></symbol>
+  <symbol id="corner" viewBox="0 0 56 56"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 54V12C2 6 6 2 12 2h42"/><path d="M10 54V20c0-6 4-10 10-10h34" opacity=".5"/></g><path fill="currentColor" d="M18 18c5 0 8 3 8 8c-5 0-8-3-8-8z"/><circle cx="30" cy="10" r="2.5" fill="currentColor"/><circle cx="10" cy="30" r="2.5" fill="currentColor"/></symbol>
+</svg>
+
+<div class="sari thin" aria-hidden="true"></div>
+<nav class="nav" id="nav">
+  <div class="container nav-in">
+    <ul>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+    <a href="#home" class="brand">
+      <span class="brand-arch arch"><img class="arch" src="images/logo.png" alt="" /></span>
+      <span class="brand-txt"><b>Samrat</b><span>सम्राट</span></span>
+    </a>
+    <ul class="r">
+      <li><a href="#darbar">Hours</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#darbar" class="btn">Reserve</a></li>
+    </ul>
+    <button class="burger" aria-expanded="false">Menu</button>
+  </div>
+  <div class="drawer">
+    <a href="#story">Our story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#darbar">Hours &amp; visit</a><a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <svg class="mandala" id="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+  <div class="container hero-grid">
+    <div>
+      <span class="status-tag"><i id="dot"></i><span id="status">Checking today’s hours…</span></span>
+      <span class="deva-big">सम्राट</span>
+      <h1 class="display">Samrat<em>A royal Indian kitchen in Amsterdam</em></h1>
+      <p class="lead">Recipes carried from Rajasthan to Stationsstraat by three generations of one family. A charcoal tandoor, twenty-five spices and a warm welcome, since 2009.</p>
+      <div class="hero-ctas">
+        <a href="#darbar" class="btn saffron">Reserve a table</a>
+        <a href="#menu" class="btn ghost">See the menu</a>
+      </div>
+    </div>
+    <div>
+      <div class="windows">
+        <div class="win w1 arch"><div class="arch"><img src="images/samosa.jpg" alt="Samosas" /></div></div>
+        <div class="win w2 arch"><div class="arch"><img src="images/biryani-plate.jpg" alt="Lamb biryani" /></div></div>
+        <div class="win w3 arch"><div class="arch"><img src="images/curry-naan.jpg" alt="Butter chicken with naan" /></div></div>
+      </div>
+      <p class="win-cap">“Every window, a story” — Hawa Mahal, Jaipur</p>
+    </div>
+  </div>
+</header>
+<div class="sari" aria-hidden="true"></div>
+
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track" id="ribbon">
+    <span>Dal makhani <svg class="lotus"><use href="#lotus"/></svg> Tandoori roti <svg class="lotus"><use href="#lotus"/></svg> Lamb biryani <svg class="lotus"><use href="#lotus"/></svg> Masala chai <svg class="lotus"><use href="#lotus"/></svg> Paneer tikka <svg class="lotus"><use href="#lotus"/></svg> Gulab jamun <svg class="lotus"><use href="#lotus"/></svg></span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="container story-grid">
+    <div class="story-frame reveal">
+      <div class="back arch"></div>
+      <div class="outer arch"><div class="arch"><img src="images/interior-brass.jpg" alt="Brass vessels on teak shelves at Samrat" loading="lazy" /></div></div>
+      <div class="seal"><span><b>2009</b>since</span></div>
+    </div>
+    <div>
+      <span class="kicker reveal"><svg class="lotus"><use href="#lotus"/></svg> Khamma ghani — welcome</span>
+      <h2 class="display reveal">A family table, <span>dressed for a maharaja.</span></h2>
+      <p class="first reveal">Chef Rajesh grew up in the pink lanes of Jaipur, in a kitchen where his grandmother ground spices on stone before sunrise. In 2009 the family brought those recipes to Amsterdam.</p>
+      <p class="reveal">Every morning we still roast more than twenty-five whole spices by hand. Every evening at five the charcoal tandoor is lit and heats to 480°C. Nothing comes from a jar.</p>
+      <div class="pillars">
+        <div class="pillar reveal"><b>25+</b><span>spices roasted every morning</span></div>
+        <div class="pillar reveal"><b>480°</b><span>charcoal tandoor, lit at five</span></div>
+        <div class="pillar reveal"><b>3</b><span>generations of family recipes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker reveal"><svg class="lotus"><use href="#lotus"/></svg> The royal kitchen</span>
+      <h2 class="display reveal">Our menu</h2>
+      <p class="reveal">Every curry can be made mild, medium, hot or “Samrat hot”. Just ask.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-p="p1">Chaat &amp; starters</button>
+      <button class="tab" data-p="p2">From the tandoor</button>
+      <button class="tab" data-p="p3">Curries</button>
+      <button class="tab" data-p="p4">Rice, bread &amp; sweets</button>
+    </div>
+    <div class="board reveal">
+      <svg class="corner c1"><use href="#corner"/></svg><svg class="corner c2"><use href="#corner"/></svg><svg class="corner c3"><use href="#corner"/></svg><svg class="corner c4"><use href="#corner"/></svg>
+      <div class="panel on" id="p1">
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Vegetable samosa</h3><span class="fill"></span><span class="price">€7.50</span></div><p>Spiced potato and peas, tamarind and mint chutneys</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Pani puri</h3><span class="fill"></span><span class="price">€8.00</span></div><p>Crisp shells, chickpeas, tangy jaljeera water</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Onion bhaji</h3><span class="fill"></span><span class="price">€6.50</span></div><p>Chickpea batter, fennel, green chilli</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Pyaaz kachori</h3><span class="fill"></span><span class="price">€7.50</span></div><p>Jaipur’s flaky pastry, spiced onion, date chutney</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Chicken 65</h3><span class="fill"></span><span class="price">€10.50</span></div><p>Curry leaf, red chilli, yoghurt dip</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Samosa chaat</h3><span class="fill"></span><span class="price">€9.00</span></div><p>Sweet yoghurt, pomegranate, sev</p></div>
+      </div>
+      <div class="panel" id="p2">
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Tandoori chicken</h3><span class="fill"></span><span class="price">€18.50</span></div><p>Half bird, mustard oil, Kashmiri chilli</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Laal maas tikka</h3><span class="fill"></span><span class="price">€21.00</span></div><p>Rajasthani fiery lamb, mathania chilli, smoke</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Paneer tikka</h3><span class="fill"></span><span class="price">€16.50</span></div><p>Peppers, red onion, ajwain, lemon</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Tandoori prawns</h3><span class="fill"></span><span class="price">€24.00</span></div><p>Carom seed, garlic, smoked butter</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Lamb seekh kebab</h3><span class="fill"></span><span class="price">€19.50</span></div><p>Minced lamb, ginger, coriander</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Tandoori gobi</h3><span class="fill"></span><span class="price">€15.00</span></div><p>Whole cauliflower, hung yoghurt, chaat masala</p></div>
+      </div>
+      <div class="panel" id="p3">
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Butter chicken</h3><span class="fill"></span><span class="price">€19.50</span></div><p>Tomato, butter, fenugreek, a little cream</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Laal maas</h3><span class="fill"></span><span class="price">€23.00</span></div><p>Jaipur’s royal red lamb curry, slow-cooked</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Dal makhani</h3><span class="fill"></span><span class="price">€15.50</span></div><p>Black lentils, simmered overnight</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Gatte ki sabzi</h3><span class="fill"></span><span class="price">€16.00</span></div><p>Gram-flour dumplings in a yoghurt curry</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Paneer makhani</h3><span class="fill"></span><span class="price">€16.50</span></div><p>Cashew and tomato gravy</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Chicken madras</h3><span class="fill"></span><span class="price">€19.00</span></div><p>Curry leaf, dried red chilli, tamarind</p></div>
+      </div>
+      <div class="panel" id="p4">
+        <div class="dish"><div class="dish-top"><i class="mark nv"></i><h3>Lamb dum biryani</h3><span class="fill"></span><span class="price">€23.50</span></div><p>Sealed with dough, saffron, mint, raita</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Vegetable biryani</h3><span class="fill"></span><span class="price">€18.00</span></div><p>Aged basmati, cashew, rose water</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Garlic naan</h3><span class="fill"></span><span class="price">€4.50</span></div><p>From the tandoor wall, garlic butter</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Missi roti</h3><span class="fill"></span><span class="price">€4.00</span></div><p>Gram flour, ajwain, ghee</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Gulab jamun</h3><span class="fill"></span><span class="price">€6.50</span></div><p>Warm, cardamom syrup, pistachio</p></div>
+        <div class="dish"><div class="dish-top"><i class="mark"></i><h3>Masala chai</h3><span class="fill"></span><span class="price">€3.50</span></div><p>Brewed with ginger, cardamom and clove</p></div>
+      </div>
+    </div>
+    <div class="menu-note">
+      <span><i class="mark"></i> Vegetarian</span>
+      <span><i class="mark nv"></i> Non-vegetarian</span>
+      <span>Vegan &amp; gluten-free on request · please tell us about allergies</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker reveal"><svg class="lotus"><use href="#lotus"/></svg> Through our jharokhas</span>
+      <h2 class="display reveal">A glimpse inside</h2>
+    </div>
+    <div class="facade">
+      <figure class="reveal"><div class="win arch"><div class="arch"><img src="images/tandoor-bread.jpg" alt="Naan in the tandoor" loading="lazy" /></div></div><figcaption>The tandoor</figcaption></figure>
+      <figure class="reveal"><div class="win arch"><div class="arch"><img src="images/spice-market.jpg" alt="Spices" loading="lazy" /></div></div><figcaption>Morning spices</figcaption></figure>
+      <figure class="reveal"><div class="win arch"><div class="arch"><img src="images/feast-hands.jpg" alt="Sharing a feast" loading="lazy" /></div></div><figcaption>The family table</figcaption></figure>
+      <figure class="reveal"><div class="win arch"><div class="arch"><img src="images/interior-heritage.jpg" alt="Dining room" loading="lazy" /></div></div><figcaption>The dining hall</figcaption></figure>
+      <figure class="reveal"><div class="win arch"><div class="arch"><img src="images/dal-naan.jpg" alt="Dal makhani" loading="lazy" /></div></div><figcaption>Dal, overnight</figcaption></figure>
+    </div>
+    <div class="ledge" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker reveal"><svg class="lotus"><use href="#lotus"/></svg> Words from our guests</span>
+      <h2 class="display reveal">Padhaariye, they said</h2>
+    </div>
+    <div class="miniature reveal">
+      <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+      <div class="q-stage" id="qStage">
+        <figure class="q on"><blockquote>“The best butter chicken we’ve had outside of India. The naan comes out of the tandoor still blistered.”</blockquote><cite>— Marloes de Vries</cite></figure>
+        <figure class="q"><blockquote>“Hospitality that makes you feel like family. Chef Rajesh came out to explain every dish.”</blockquote><cite>— Arjun Kapoor</cite></figure>
+        <figure class="q"><blockquote>“Great vegan options and they adjusted the spice level perfectly for our kids. The lamb biryani is a must.”</blockquote><cite>— Sophie Jansen</cite></figure>
+        <figure class="q"><blockquote>“Takeaway on a rainy evening arrived hot, beautifully packed and full of flavour. Our new Friday ritual.”</blockquote><cite>— Thomas Bakker</cite></figure>
+        <figure class="q"><blockquote>“We booked the private room for forty. Every single guest is still talking about the food.”</blockquote><cite>— Lena Müller</cite></figure>
+      </div>
+      <div class="q-ctrl">
+        <button id="qPrev" aria-label="Previous review">←</button>
+        <div class="q-dots" id="qDots"></div>
+        <button id="qNext" aria-label="Next review">→</button>
+      </div>
+    </div>
+    <p class="score reveal"><b>4.8</b> on Google, from 612 reviews</p>
+  </div>
+</section>
+<div class="sari" aria-hidden="true"></div>
+
+<!-- DARBAR -->
+<section class="darbar" id="darbar">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker reveal"><svg class="lotus"><use href="#lotus"/></svg> The darbar is open</span>
+      <h2 class="display reveal">Visit Samrat</h2>
+    </div>
+    <div class="darbar-grid">
+      <div class="scallop hours-card reveal">
+        <h3>Opening hours</h3>
+        <ul id="hoursList"></ul>
+        <p class="now" id="nowLine"></p>
+      </div>
+      <div class="scallop info-card reveal">
+        <h3>Find us</h3>
+        <dl>
+          <div><dt>Address</dt><dd>Stationsstraat 12<br />1012 AB Amsterdam</dd></div>
+          <div><dt>Reservations</dt><dd><a href="tel:+31201234567">+31 20 123 4567</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:hello@samrat.nl">hello@samrat.nl</a></dd></div>
+          <div><dt>Takeaway &amp; delivery</dt><dd>Daily from 16:30 · within 6 km</dd></div>
+          <div><dt>Getting here</dt><dd>Tram 2 &amp; 12 · private room for 40</dd></div>
+        </dl>
+        <a href="tel:+31201234567" class="btn saffron">Call to book</a>
+      </div>
+      <div class="map-arch arch reveal">
+        <div class="arch"><iframe title="Samrat on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Samrat%20Indian%20Restaurant%20Netherlands&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker reveal"><svg class="lotus"><use href="#lotus"/></svg> Good to know</span>
+      <h2 class="display reveal">Questions, answered</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary><svg class="lotus"><use href="#lotus"/></svg>Do I need to reserve?</summary><p>Walk-ins are always welcome, but we recommend reserving for Friday and Saturday evenings.</p></details>
+      <details class="reveal"><summary><svg class="lotus"><use href="#lotus"/></svg>Do you cater for vegetarian, vegan and gluten-free?</summary><p>Nearly half the menu is vegetarian, with vegan and gluten-free dishes clearly marked. Please tell us about allergies.</p></details>
+      <details class="reveal"><summary><svg class="lotus"><use href="#lotus"/></svg>Can I choose the spice level?</summary><p>Every curry can be made mild, medium, hot or “Samrat hot”.</p></details>
+      <details class="reveal"><summary><svg class="lotus"><use href="#lotus"/></svg>Do you offer takeaway and delivery?</summary><p>Daily from 16:30, with delivery within 6 km. Order direct for the best prices.</p></details>
+      <details class="reveal"><summary><svg class="lotus"><use href="#lotus"/></svg>Can you host private events?</summary><p>Our private dining room seats up to 40 guests, with custom set menus for birthdays, weddings and company dinners.</p></details>
+      <details class="reveal"><summary><svg class="lotus"><use href="#lotus"/></svg>Is there parking nearby?</summary><p>Paid street parking outside and a public garage three minutes away. Trams 2 and 12 stop around the corner.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="sari" aria-hidden="true"></div>
+<footer>
+  <svg class="foot-mandala" id="mandala2" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+  <div class="container foot-in">
+    <div class="foot-deva">सम्राट</div>
+    <p class="foot-sub">Samrat · a royal Indian kitchen · since 2009</p>
+    <div class="foot-cols">
+      <div><h4>Visit</h4><p>Stationsstraat 12<br />1012 AB Amsterdam</p></div>
+      <div><h4>Say namaste</h4><p><a href="tel:+31201234567">+31 20 123 4567</a><br /><a href="mailto:hello@samrat.nl">hello@samrat.nl</a></p></div>
+      <div><h4>Follow</h4><p><a href="#">Instagram</a> · <a href="#">Facebook</a><br /><a href="#">Google Maps</a></p></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Samrat Amsterdam</span><span>Closed Mondays · Privacy · EN / NL</span></div>
+  </div>
+</footer>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Nav drawer
+  const nav = document.getElementById('nav');
+  const burger = nav.querySelector('.burger');
+  burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('open')));
+  nav.querySelectorAll('.drawer a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Mandala generator
+  function mandala(svg, colors){
+    const NS = 'http://www.w3.org/2000/svg';
+    const add = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); svg.appendChild(el); return el; };
+    const rings = [
+      { n:12, r:175, rx:16, ry:30, c:colors[0] },
+      { n:24, r:140, rx:7, ry:20, c:colors[1] },
+      { n:16, r:105, rx:12, ry:26, c:colors[2] },
+      { n:32, r:74, rx:4, ry:12, c:colors[0] },
+      { n:8, r:48, rx:12, ry:22, c:colors[1] }
+    ];
+    rings.forEach(g => {
+      add('circle', { r:g.r + g.ry + 6, fill:'none', stroke:g.c, 'stroke-width':1.4, 'stroke-dasharray':'2 6' });
+      for (let i = 0; i < g.n; i++) add('ellipse', { cx:0, cy:-g.r, rx:g.rx, ry:g.ry, fill:'none', stroke:g.c, 'stroke-width':1.6, transform:`rotate(${360 / g.n * i})` });
+      for (let i = 0; i < g.n; i++) add('circle', { cx:0, cy:-(g.r + g.ry + 14), r:2.4, fill:g.c, transform:`rotate(${360 / g.n * (i + .5)})` });
+    });
+    add('circle', { r:22, fill:'none', stroke:colors[2], 'stroke-width':2 });
+    add('circle', { r:8, fill:colors[1] });
+  }
+  mandala(document.getElementById('mandala'), ['#F28FAD', '#FFC23D', '#0F8B8D']);
+  mandala(document.getElementById('mandala2'), ['#FFC23D', '#F28FAD', '#FFF3E2']);
+
+  // Ribbon marquee (duplicate content)
+  const ribbon = document.getElementById('ribbon');
+  ribbon.innerHTML += ribbon.innerHTML;
+
+  // Menu tabs
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.toggle('on', x === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === t.dataset.p));
+  }));
+
+  // Reviews
+  const qs = [...document.querySelectorAll('.q')];
+  const qDots = document.getElementById('qDots');
+  qs.forEach((_, i) => qDots.appendChild(Object.assign(document.createElement('i'), { className: i ? '' : 'on' })));
+  let qi = 0, qTimer;
+  function showQ(i){
+    qi = (i + qs.length) % qs.length;
+    qs.forEach((q, k) => q.classList.toggle('on', k === qi));
+    [...qDots.children].forEach((d, k) => d.classList.toggle('on', k === qi));
+  }
+  function autoQ(){ clearInterval(qTimer); if (!reduce) qTimer = setInterval(() => showQ(qi + 1), 6500); }
+  document.getElementById('qPrev').addEventListener('click', () => { showQ(qi - 1); autoQ(); });
+  document.getElementById('qNext').addEventListener('click', () => { showQ(qi + 1); autoQ(); });
+  autoQ();
+
+  // Hours & live status
+  const HOURS = { 0:[[12,15],[17,22]], 1:[], 2:[[17,22.25]], 3:[[17,22.25]], 4:[[17,22.25]], 5:[[17,22.75]], 6:[[12,15],[17,22.75]] };
+  const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const fmt = h => String(Math.floor(h)).padStart(2,'0') + ':' + String(Math.round((h % 1) * 60)).padStart(2,'0');
+  const now = new Date(), today = now.getDay(), t = now.getHours() + now.getMinutes() / 60;
+  document.getElementById('hoursList').innerHTML = [1,2,3,4,5,6,0].map(d =>
+    `<li class="${d === today ? 'today' : ''}"><span>${DAYS[d]}</span><span>${HOURS[d].length ? HOURS[d].map(([a, b]) => `${fmt(a)}–${fmt(b)}`).join(' · ') : 'Closed'}</span></li>`).join('');
+  let msg, isOpen = false;
+  const slot = HOURS[today].find(([a, b]) => t >= a && t < b);
+  if (slot) { isOpen = true; msg = `Open now · until ${fmt(slot[1])}`; }
+  else {
+    const later = HOURS[today].find(([a]) => a > t);
+    if (later) msg = `Closed now · opens today at ${fmt(later[0])}`;
+    else for (let i = 1; i <= 7; i++) { const d = (today + i) % 7; if (HOURS[d].length) { msg = `Closed now · opens ${i === 1 ? 'tomorrow' : DAYS[d]} at ${fmt(HOURS[d][0][0])}`; break; } }
+  }
+  document.getElementById('status').textContent = msg;
+  document.getElementById('dot').classList.toggle('closed', !isOpen);
+  document.getElementById('nowLine').textContent = isOpen ? 'The tandoor is burning — come on in.' : 'The tandoor rests. ' + msg.replace('Closed now · o', 'O') + '.';
+</script>
+</body>
+</html>
